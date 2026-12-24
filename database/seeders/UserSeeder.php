@@ -4,21 +4,25 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table('users')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        $email = env('ADMIN_SEED_EMAIL');
+        $password = env('ADMIN_SEED_PASSWORD');
 
-        User::create([
-            'name'     => 'Admin',
-            'email'    => 'admin@gmail.com',
-            'password' => Hash::make('123456789'),
-        ]);
+        // Never truncate production users or create a predictable default password.
+        if (! is_string($email) || trim($email) === '' || ! is_string($password) || $password === '') {
+            return;
+        }
+
+        User::firstOrCreate(
+            ['email' => strtolower(trim($email))],
+            [
+                'name' => env('ADMIN_SEED_NAME', 'Store Admin'),
+                'password' => $password,
+            ],
+        );
     }
 }
