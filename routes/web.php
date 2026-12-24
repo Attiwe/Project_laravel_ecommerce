@@ -24,7 +24,7 @@ Route::get('/', HomePage::class)->name('livewire.Home');
 
 Route::get('/categories', CategoriesPage::class);
 
-Route::get('/products', ProductsPage::class);
+Route::get('/products', ProductsPage::class);\nRoute::get('/offers', OffersPage::class)->name('offers');
 
 Route::get('/cart', CartPage::class);
 
