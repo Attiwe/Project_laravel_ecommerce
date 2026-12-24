@@ -6,6 +6,7 @@
             <a wire:navigate href="/" class="{{ request()->is('/') ? 'is-active' : '' }}">Home</a>
             <a wire:navigate href="/categories" class="{{ request()->is('categories') ? 'is-active' : '' }}">Categories</a>
             <a wire:navigate href="/products" class="{{ request()->is('products') ? 'is-active' : '' }}">Shop all</a>
+            <a wire:navigate href="/offers" class="{{ request()->is('offers') ? 'is-active' : '' }}">Offers</a>
         </div>
         <div class="velora-nav__actions">
             <a wire:navigate href="/login" class="velora-nav__account">Account</a>
@@ -17,7 +18,7 @@
         <details class="velora-mobile-menu">
             <summary aria-label="Open navigation menu"><span></span><span></span></summary>
             <div class="velora-mobile-menu__panel">
-                <a wire:navigate href="/">Home</a><a wire:navigate href="/categories">Categories</a><a wire:navigate href="/products">Shop all</a><a wire:navigate href="/login">Account</a><a wire:navigate href="/cart">Shopping bag ({{ $total_count }})</a>
+                <a wire:navigate href="/">Home</a><a wire:navigate href="/categories">Categories</a><a wire:navigate href="/products">Shop all</a><a wire:navigate href="/offers">Offers</a><a wire:navigate href="/login">Account</a><a wire:navigate href="/cart">Shopping bag ({{ $total_count }})</a>
             </div>
         </details>
     </nav>
