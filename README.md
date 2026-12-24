@@ -1,67 +1,45 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Beauty Store — Cosmetics E-commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel + Livewire + Filament e-commerce application being prepared for a cosmetics and personal-care storefront.
 
-## About Laravel
+## Current capabilities
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Product catalog with categories, brands, images, pricing and stock quantities.
+- Cosmetics product details: size/volume, skin type, hair type, ingredients, usage instructions and warnings.
+- Product filtering by category, brand, featured status, sale status and maximum price.
+- Cart values are refreshed from the database so the browser cookie is not treated as the source of truth for price or stock.
+- Checkout supports Cash on Delivery (COD), validates stock inside a database transaction and stores order item prices from the database.
+- Inventory is reserved when an order is placed and restored once when an order is cancelled.
+- Filament admin resources for products and orders, with an explicit administrator email allowlist.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Local setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Install PHP dependencies with `composer install`.
+2. Install frontend dependencies with `npm install`.
+3. Copy `.env.example` to `.env` and configure the database.
+4. Generate the application key with `php artisan key:generate`.
+5. Configure the administrator email:
+   - Set `FILAMENT_ADMIN_EMAILS` to a comma-separated list of trusted administrator email addresses.
+   - For a new local database only, optionally set `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` and `ADMIN_SEED_NAME` before running the seeder.
+   - Use a strong unique password. No default administrator password is created.
+6. Run `php artisan migrate --seed`.
+7. Build frontend assets with `npm run build`.
+8. Start the application with `php artisan serve`.
 
-## Learning Laravel
+The seeder does not truncate the users table. Existing users are preserved.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Admin access
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+The Filament panel is available at `/admin`. Only authenticated users whose email is listed in `FILAMENT_ADMIN_EMAILS` can access it. Make sure the allowlist contains the email of the administrator account you actually use.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Store configuration still required before launch
 
-## Laravel Sponsors
+- Add the store's real brands, products, images, prices and stock.
+- Confirm shipping providers, service areas and delivery fees.
+- Publish customer support details and return/refund policies.
+- Configure production mail, backups, HTTPS, logging and monitoring.
+- Add and test an Egyptian online payment provider if online payments are required. COD is the currently implemented checkout method.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Important
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# Project_laravel_ecommerce" 
+Product ingredient lists, usage directions and warnings must be supplied and verified by the store's product suppliers. The application does not validate cosmetic regulatory compliance or make medical claims.
