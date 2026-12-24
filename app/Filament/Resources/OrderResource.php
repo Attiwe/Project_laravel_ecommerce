@@ -96,7 +96,7 @@ use Illuminate\Support\Number;
                          ->default('EGP')
                          ->options([
                             'EGP'  =>'EGP',
-                            'usd'    =>'USD',
+                            
                             
                          ]),
                           
@@ -241,7 +241,7 @@ use Illuminate\Support\Number;
                     'new'        => 'New',
                     'processing' => 'Processing',
                     'shipped'    => 'Shipped',
-                    'delivered'  => 'Delivered',
+                    'deliverd'   => 'Delivered',
                     'canceled'   => 'Cancelled',  
                 ])
                 ->sortable()
