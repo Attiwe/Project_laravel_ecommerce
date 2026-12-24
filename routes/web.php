@@ -48,3 +48,9 @@ Route::get('/cancel', CancelPage::class);
 
 Route::get('/Success', SuccessPage::class);
 
+
+Route::view('/about', 'pages.about')->name('about');
+Route::view('/contact', 'pages.contact')->name('contact');
+Route::view('/faq', 'pages.faq')->name('faq');
+Route::view('/shipping', 'pages.shipping')->name('shipping');
+Route::view('/returns', 'pages.returns')->name('returns');
