@@ -1,54 +1,70 @@
 <?php
 
 namespace App\Livewire;
+
 use App\Helpers\CartManagement;
-use Livewire\Component;
-use Livewire\Attributes\Title;
-use App\Models\Product;
-use Jantinnerezo\LivewireAlert\LivewireAlert; 
 use App\Livewire\Partials\Navbar;
+use App\Models\Product;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
+use Livewire\Attributes\Title;
+use Livewire\Component;
 
-
-
-#[Title('Product Detail Page -Shopping ')]
+#[Title('Beauty Product Details')]
 class ProductDetailPage extends Component
 {
     use LivewireAlert;
 
     public $slug;
     public $quantity = 1;
-    
-    public function increaseQty(){
-        $this->quantity++;
-    }
-    public function mount($slug){
+
+    public function mount($slug): void
+    {
         $this->slug = $slug;
+        $this->getProduct();
     }
-    
-    
-    public function decreaseQty(){
-        if($this->quantity>1){
-              $this->quantity--;
-        }    
+
+    private function getProduct(): Product
+    {
+        return Product::query()
+            ->where('slug', $this->slug)
+            ->where('is_active', true)
+            ->where('in_stock', '>', 0)
+            ->firstOrFail();
     }
-    
-    public function addToCart($product_id){
-        // dd($product_id);
-        $total_count = CartManagement::addItemToCartWithQty($product_id,$this->quantity);
-        $this->dispatch('update-cart-count', total_count:$total_count)->to(Navbar::class);
-  
-        $this->alert('success', 'Product added to the cart succcessfully!  ', [
+
+    public function increaseQty(): void
+    {
+        $product = $this->getProduct();
+        $this->quantity = min((int) $this->quantity + 1, (int) $product->in_stock, 99);
+    }
+
+    public function decreaseQty(): void
+    {
+        $this->quantity = max(1, (int) $this->quantity - 1);
+    }
+
+    public function addToCart($product_id): void
+    {
+        $product = $this->getProduct();
+
+        if ((int) $product->id !== (int) $product_id) {
+            abort(404);
+        }
+
+        CartManagement::addItemToCartWithQty($product->id, $this->quantity);
+        $this->dispatch('update-cart-count', total_count: count(CartManagement::getCartItemsFromCookie()))->to(Navbar::class);
+
+        $this->alert('success', 'Product added to your cart.', [
             'position' => 'bottom-end',
             'timer' => 3000,
             'toast' => true,
-            ]);
+        ]);
     }
 
-
-    
     public function render()
     {
-         return view('livewire.product-detail-page' ,['product'=>Product::where('slug',$this->slug)->firstOrFail()
-         ]) ;
+        return view('livewire.product-detail-page', [
+            'product' => $this->getProduct(),
+        ]);
     }
 }
