@@ -93,20 +93,20 @@ use Number;
                          
                          Select::make('currency')
                          ->required()
-                         ->default('Egypt')
+                         ->default('EGP')
                          ->options([
                             'EGP'  =>'EGP',
                             'usd'    =>'USD',
-                            'japan ' =>' JPY',
-                            'saudl ' =>' Riyal',
+                            
                          ]),
                           
                          Select::make('shiping_method')    
                          ->required()
                          ->options([
-                            'fedex'  => 'FedEx',
-                            'ups'    => 'UPs',
-                            'usps'   => 'USPS'
+                            'none' => 'Not specified',
+                            'standard' => 'Standard delivery',
+                            'express' => 'Express delivery',
+                            'pickup' => 'Store pickup'
                          ]),
                         Textarea::make('notes')
                        ->columnSpanFull(),
