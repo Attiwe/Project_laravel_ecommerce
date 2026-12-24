@@ -137,7 +137,7 @@ class CartManagement
             $items[] = self::makeCartItem($product, min($quantity, (int) $product->in_stock));
         }
 
-        if (count($items) !== count($storedItems)) {
+        if ($items !== array_values($storedItems)) {
             self::addCartItemsToCookies($items);
         }
 
@@ -146,7 +146,26 @@ class CartManagement
 
     public static function incrementQuentityToCartItem($product_id)
     {
-        return self::addItemToCart($product_id) >= 0 ? self::getCartItemsFromCookie() : [];
+        $items = self::getCartItemsFromCookie();
+        $product = Product::query()->whereKey($product_id)->where('is_active', true)->first();
+
+        foreach ($items as $index => $item) {
+            if ((int) $item['product_id'] !== (int) $product_id) {
+                continue;
+            }
+
+            if ($product && $item['quantity'] < $product->in_stock && $item['quantity'] < self::MAX_ITEM_QUANTITY) {
+                $items[$index]['quantity']++;
+                $items[$index]['unit_amount'] = (float) $product->price;
+                $items[$index]['total_amount'] = round($items[$index]['quantity'] * (float) $product->price, 2);
+            }
+
+            break;
+        }
+
+        self::addCartItemsToCookies($items);
+
+        return $items;
     }
 
     public static function decrementQuentityToCartItem($product_id)
