@@ -4,103 +4,80 @@ namespace App\Livewire;
 
 use App\Helpers\CartManagement;
 use App\Livewire\Partials\Navbar;
-use Jantinnerezo\LivewireAlert\LivewireAlert;
-use Livewire\Component;
-use App\Models\Product;
+use App\Models\Brand;
 use App\Models\Category;
-use App\Models\Brand; 
+use App\Models\Product;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
+use Livewire\Component;
 use Livewire\WithPagination;
- 
 
-
-
-
-#[Title('Products Page-Shopping')]
+#[Title('Beauty Products')]
 class ProductsPage extends Component
 {
-    
-    use WithPagination;
-    use LivewireAlert;
-    #[Url]
-
-    public $selected_catagres = [];
+    use WithPagination, LivewireAlert;
 
     #[Url]
-    public $select_brand = [];
-    
-    
-    #[Url]
-    public $Selected_featured = [];
-    
-    #[Url]
-    public $selected_sale = [];
-
+    public array $selected_catagres = [];
 
     #[Url]
-    public $price_rang = 300000;
+    public array $select_brand = [];
 
-//    add product to cart   /////////////// Not 
-    public function addToCart($product_id){
-        // dd($product_id);
-        $total_count = CartManagement::addItemToCart($product_id );
-        $this->dispatch('update-cart-count', total_count:$total_count)->to(Navbar::class);
-  
-        $this->alert('success', 'Product added to the cart succcessfully!  ', [
+    #[Url]
+    public array $Selected_featured = [];
+
+    #[Url]
+    public array $selected_sale = [];
+
+    #[Url]
+    public int $price_rang = 500000;
+
+    public function updated(): void
+    {
+        $this->resetPage();
+    }
+
+    public function addToCart(int $product_id): void
+    {
+        $total_count = CartManagement::addItemToCart($product_id);
+        $this->dispatch('update-cart-count', total_count: $total_count)->to(Navbar::class);
+
+        $this->alert('success', 'Product added to your cart.', [
             'position' => 'bottom-end',
             'timer' => 3000,
             'toast' => true,
-            ]);
+        ]);
     }
-
-
- 
-
 
     public function render()
     {
+        $productsQuery = Product::query()
+            ->where('is_active', true)
+            ->where('in_stock', '>', 0);
 
-
-        $productsQuery = Product::query()->where('is_active', 1);
-
-
-        if (!empty($this->selected_catagres)) {
-            $productsQuery = Product::whereIn('category_id', $this->selected_catagres);
-        }
-        if (!empty($this->select_brand)) {
-            $productsQuery = Product::whereIn('category_id', $this->select_brand);
-        }
-      
-        if ($this->Selected_featured) {
-            $productsQuery = Product::whereIn('is_featured', $this->Selected_featured);
-        }
-      
-        if ($this->selected_sale) {
-            $productsQuery = Product::whereIn('on_sale', $this->selected_sale);
+        if ($this->selected_catagres !== []) {
+            $productsQuery->whereIn('category_id', $this->selected_catagres);
         }
 
-        $product = $productsQuery->paginate(6);
+        if ($this->select_brand !== []) {
+            $productsQuery->whereIn('brand_id', $this->select_brand);
+        }
 
-        $brand = Brand::query()->where('is_active', 1)->get(['id', 'name', 'slug']);
+        if ($this->Selected_featured !== []) {
+            $productsQuery->where('is_featured', true);
+        }
 
-        $Categorys = Category::where('is_active', 1)->get(['id', 'name', 'slug']);
+        if ($this->selected_sale !== []) {
+            $productsQuery->where('on_sale', true);
+        }
 
-    if($this->price_rang){
-        $productsQuery->whereBetween('price',[0,$this->price_rang]);
-    }
+        $productsQuery->whereBetween('price', [0, max(0, $this->price_rang)]);
 
-
-        return view(
-            'livewire.products-page',
-
-            [
-                'products' => $product,
-
-                'category' => $Categorys,
-
-                'brands' => $brand,
-            ]
-        );
+        return view('livewire.products-page', [
+            'products' => $productsQuery->latest()->paginate(9),
+            'category' => Category::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'slug']),
+            'brands' => Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'slug']),
+        ]);
     }
 }
