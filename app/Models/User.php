@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,11 +12,6 @@ class User extends Authenticatable implements FilamentUser
 {
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'name',
         'email',
@@ -25,35 +19,25 @@ class User extends Authenticatable implements FilamentUser
         'password',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
-    /**
-     * Determine if the user can access the Filament admin panel.
-     * Returns true for all authenticated users (single-admin setup).
-     */
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        $allowedEmails = config('app.admin_emails', []);
+
+        return $this->exists
+            && $this->email !== null
+            && in_array(strtolower($this->email), $allowedEmails, true);
     }
 }
