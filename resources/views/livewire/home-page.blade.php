@@ -68,6 +68,61 @@
         </section>
     @endif
 
+
+    @if ($saleProducts->isNotEmpty())
+        <section class="velora-section velora-deal-section">
+            <div class="velora-section__heading">
+                <div><span class="velora-eyebrow">A LITTLE SOMETHING EXTRA</span><h2>The beauty <em>offers.</em></h2><p>Discover selected favourites currently marked for special offers.</p></div>
+                <a href="/offers" wire:navigate class="velora-text-link">Shop all offers ↗</a>
+            </div>
+            <div class="velora-product-grid">
+                @foreach ($saleProducts as $product)
+                    <article wire:key="velora-sale-{{ $product->id }}" class="velora-product-card">
+                        <a wire:navigate href="/products/{{ $product->slug }}" class="velora-product-card__image">
+                            <span class="velora-sale-label">SPECIAL OFFER</span>
+                            <img src="{{ $product->images[0] ?? 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80' }}" alt="{{ $product->name }}" loading="lazy">
+                        </a>
+                        <div class="velora-product-card__details"><span>{{ $product->brand?->name ?? 'VELORA BEAUTY' }}</span><h3><a wire:navigate href="/products/{{ $product->slug }}">{{ $product->name }}</a></h3><strong>{{ Number::currency($product->price, 'EGP') }}</strong></div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if ($bestSellers->isNotEmpty())
+        <section class="velora-section velora-best-sellers">
+            <div class="velora-section__heading">
+                <div><span class="velora-eyebrow">LOVED BY OUR COMMUNITY</span><h2>Most <em>loved.</em></h2><p>Popular picks from the VELORA collection.</p></div>
+                <a href="/products?sort=latest" wire:navigate class="velora-text-link">Explore the collection ↗</a>
+            </div>
+            <div class="velora-product-grid">
+                @foreach ($bestSellers as $product)
+                    <article wire:key="velora-best-{{ $product->id }}" class="velora-product-card">
+                        <a wire:navigate href="/products/{{ $product->slug }}" class="velora-product-card__image"><img src="{{ $product->images[0] ?? 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80' }}" alt="{{ $product->name }}" loading="lazy"></a>
+                        <div class="velora-product-card__details"><span>{{ $product->brand?->name ?? 'VELORA BEAUTY' }}</span><h3><a wire:navigate href="/products/{{ $product->slug }}">{{ $product->name }}</a></h3><strong>{{ Number::currency($product->price, 'EGP') }}</strong></div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if ($newArrivals->isNotEmpty())
+        <section class="velora-section velora-new-arrivals">
+            <div class="velora-section__heading">
+                <div><span class="velora-eyebrow">JUST LANDED</span><h2>Fresh to <em>VELORA.</em></h2><p>New additions to make your daily routine feel special.</p></div>
+                <a href="/products" wire:navigate class="velora-text-link">Discover new arrivals ↗</a>
+            </div>
+            <div class="velora-product-grid">
+                @foreach ($newArrivals as $product)
+                    <article wire:key="velora-new-{{ $product->id }}" class="velora-product-card">
+                        <a wire:navigate href="/products/{{ $product->slug }}" class="velora-product-card__image"><span class="velora-sale-label">NEW</span><img src="{{ $product->images[0] ?? 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80' }}" alt="{{ $product->name }}" loading="lazy"></a>
+                        <div class="velora-product-card__details"><span>{{ $product->brand?->name ?? 'VELORA BEAUTY' }}</span><h3><a wire:navigate href="/products/{{ $product->slug }}">{{ $product->name }}</a></h3><strong>{{ Number::currency($product->price, 'EGP') }}</strong></div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     @if ($brands->isNotEmpty())
         <section class="velora-brand-band">
             <div class="velora-section__heading">
