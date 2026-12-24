@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Livewire;
+namespace App\Livewire;
 
-use App\\Models\\Brand;
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Livewire\\Component;
-use Livewire\\Attributes\\Title;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\Product;
+use Livewire\Component;
+use Livewire\Attributes\Title;
 
 #[Title('VELORA | Beauty, thoughtfully chosen')]
 class HomePage extends Component
