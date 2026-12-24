@@ -16,7 +16,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(UserSeeder::class);
+        $this->call([
+            UserSeeder::class,
+            CosmeticsCategorySeeder::class,
+        ]);
 
         // Create test user only if it doesn't already exist
         // User::firstOrCreate(
