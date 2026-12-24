@@ -8,7 +8,7 @@ use Livewire\Component;
 use Livewire\Attributes\Title;
  
 
-#[Title('Home Page - Shopping')]
+#[Title('Beauty Store | Skincare, Haircare & Makeup')]
 class HomePage extends Component
 {
     public function render()
