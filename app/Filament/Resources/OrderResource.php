@@ -52,11 +52,10 @@ use Number;
                        Select::make('payment_method')    
                         ->options([
                             'cod'    => 'cash on delivery',  
-                            'stripe' => 'stripe',
-                            'Paypal' => 'paypal',
+                            
                         ])
                         ->required(),
-                        @Select::make('payment_status')
+                        Select::make('payment_status')
                         ->options
                         ([
                             'paid'   => 'Paid', 
@@ -74,35 +73,35 @@ use Number;
                           'new'        => 'New',
                           'processing' => 'Processing',
                           'shipped'    => 'Shipped',
-                          'delivered'  => 'Delivered',
-                          'canclled'   => 'Cancelled' ,  
+                          'deliverd'   => 'Delivered',
+                          'canceled'   => 'Cancelled',  
                          ])
                          ->colors([
                           'new'        => 'info',
                           'processing' => 'warning',
                           'shipped'    => 'success',
-                          'delivered'  => 'primary',
-                          'canclled'   => 'danger' ,
+                          'deliverd'   => 'primary',
+                          'canceled'   => 'danger',
                          ])
                          ->icons([
                             'new'        => 'heroicon-m-plus',
                           'processing' => 'heroicon-m-arrow-path',
                           'shipped'    => 'heroicon-m-truck',
-                          'delivered'  => 'heroicon-m-check-badge',
-                          'canclled'   => 'heroicon-m-x-circle' ,
+                          'deliverd'   => 'heroicon-m-check-badge',
+                          'canceled'   => 'heroicon-m-x-circle',
                          ]),
                          
                          Select::make('currency')
                          ->required()
                          ->default('Egypt')
                          ->options([
-                            'Egypt'  =>'EGP',
+                            'EGP'  =>'EGP',
                             'usd'    =>'USD',
                             'japan ' =>' JPY',
                             'saudl ' =>' Riyal',
                          ]),
                           
-                         Select::make('Shiping_method')    
+                         Select::make('shiping_method')    
                          ->required()
                          ->options([
                             'fedex'  => 'FedEx',
@@ -242,7 +241,7 @@ use Number;
                     'processing' => 'Processing',
                     'shipped'    => 'Shipped',
                     'delivered'  => 'Delivered',
-                    'canclled'   => 'Cancelled' ,  
+                    'canceled'   => 'Cancelled',  
                 ])
                 ->sortable()
                 ->searchable(),
