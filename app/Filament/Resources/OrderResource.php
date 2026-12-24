@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Set;
 use Filament\Forms\Get;
-use Number;
+use Illuminate\Support\Number;
  
  class OrderResource extends Resource
 {
@@ -126,11 +126,11 @@ use Number;
                         ->distinct()
                          ->columnSpan(4)
                         ->reactive()
-                        ->afterStateUpdated(fn($state,  Set $set) =>
-                        $set('unit_amount', Product::find($state)?->price ?? 0) )
-                    
-                        ->afterStateUpdated(fn($state,  Set $set) =>
-                        $set('total_amount', Product::find($state)?->price ?? 0) ),
+                        ->afterStateUpdated(function ($state, Set $set, Get $get) {
+                            $price = (float) (Product::find($state)?->price ?? 0);
+                            $set('unit_amount', $price);
+                            $set('total_amount', $price * max(1, (int) ($get('quantity') ?? 1)));
+                        }),
                         
                         TextInput::make('quantity')     
                         ->numeric()
@@ -151,6 +151,7 @@ use Number;
                         
                         TextInput::make('total_amount')
                         ->numeric()
+                        ->disabled()
                         ->dehydrated()
                         ->required()
                          ->columnSpan(2)
