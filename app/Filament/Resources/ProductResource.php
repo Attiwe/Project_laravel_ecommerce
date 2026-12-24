@@ -115,7 +115,7 @@ class ProductResource extends Resource
                 TextColumn::make('category.name')->searchable(),
                 TextColumn::make('brand.name')->searchable(),
                 TextColumn::make('price')->money('EGP')->sortable(),
-                TextColumn::make('in_stock')->label('Stock')->sortable(),
+                TextColumn::make('in_stock')->label('Stock')->sortable()->badge()->color(fn (int $state): string => $state === 0 ? 'danger' : ($state <= 5 ? 'warning' : 'success')),\n                TextColumn::make('expiry_date')->date()->sortable()->placeholder('—')->toggleable(),
                 IconColumn::make('is_active')->boolean(),
                 IconColumn::make('is_featured')->boolean(),
                 IconColumn::make('on_sale')->boolean(),
@@ -124,7 +124,7 @@ class ProductResource extends Resource
             ->filters([
                 SelectFilter::make('category')->relationship('category', 'name'),
                 SelectFilter::make('brand')->relationship('brand', 'name'),
-                SelectFilter::make('is_active')->options([1 => 'Active', 0 => 'Inactive']),
+                SelectFilter::make('is_active')->options([1 => 'Active', 0 => 'Inactive']),\n                SelectFilter::make('stock_level')->label('Stock level')->options(['out' => 'Out of stock', 'low' => 'Low stock (1–5)', 'available' => 'Available (6+)'])->query(fn ($query, array $data) => match ($data['value'] ?? null) { 'out' => $query->where('in_stock', 0), 'low' => $query->whereBetween('in_stock', [1, 5]), 'available' => $query->where('in_stock', '>', 5), default => $query }),\n                Filter::make('expiring_soon')->label('Expiring within 90 days')->query(fn ($query) => $query->whereNotNull('expiry_date')->whereBetween('expiry_date', [now()->toDateString(), now()->addDays(90)->toDateString()])),
             ])
             ->actions([
                 Tables\Actions\ActionGroup::make([
