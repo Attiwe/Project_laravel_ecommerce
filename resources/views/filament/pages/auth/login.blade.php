@@ -1,337 +1,471 @@
 <x-filament-panels::page.simple>
     <style>
         :root {
-            --velora-ink: #29251e;
-            --velora-muted: #81796f;
-            --velora-green: #5a9f25;
-            --velora-cream: #fff3e9;
-            --velora-paper: #f2e9df;
+            --velora-ink: #29251f;
+            --velora-muted: #82796f;
+            --velora-green: #5b982b;
+            --velora-green-dark: #426f25;
+            --velora-cream: #fff8f1;
         }
 
-        body:has(.velora-auth) {
-            min-height: 100vh;
+        body:has(.velora-login) {
+            min-width: 320px;
+            min-height: 100%;
             overflow-x: hidden;
-            background: #d7c9bc;
+            background: #e7ddd2;
         }
 
-        body:has(.velora-auth) .fi-simple-layout {
-            min-height: 100vh;
-            justify-content: stretch;
+        body:has(.velora-login) .fi-simple-layout {
+            display: block;
+            min-height: 100svh;
             padding: 0;
         }
 
-        body:has(.velora-auth) .fi-simple-main-ctn {
+        body:has(.velora-login) .fi-simple-main-ctn {
+            display: block;
             width: 100%;
             max-width: none;
-            min-height: 100vh;
+            min-height: 100svh;
             padding: 0;
         }
 
-        body:has(.velora-auth) .fi-simple-main {
+        body:has(.velora-login) .fi-simple-main {
             width: 100%;
             max-width: none;
-            min-height: 100vh;
+            min-height: 100svh;
             padding: 0;
-            overflow: hidden;
+            overflow: visible;
             border: 0;
             border-radius: 0;
             background: transparent;
             box-shadow: none;
         }
 
-        body:has(.velora-auth) .fi-simple-header {
+        body:has(.velora-login) .fi-simple-header {
             display: none;
         }
 
-        .velora-auth {
-            position: relative;
-            display: grid;
-            grid-template-columns: minmax(0, 1.18fr) minmax(430px, .82fr);
-            align-items: center;
-            min-height: 100vh;
-            padding: clamp(22px, 3.4vw, 48px);
-            isolation: isolate;
-            color: var(--velora-ink);
-            background:
-                radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.22), transparent 35%),
-                linear-gradient(120deg, #c9b9aa 0%, #ded0c4 52%, #c9b9aa 100%);
+        .velora-login,
+        .velora-login * {
+            box-sizing: border-box;
         }
 
-        .velora-auth__visual {
+        .velora-login {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(350px, 440px);
+            gap: clamp(24px, 4vw, 64px);
+            align-items: stretch;
+            width: 100%;
+            min-height: 100svh;
+            padding: clamp(20px, 3vw, 44px);
+            color: var(--velora-ink);
+            background:
+                radial-gradient(ellipse at 8% 12%, rgba(255,255,255,.42), transparent 30%),
+                linear-gradient(135deg, #d9cabe 0%, #c9b7a8 52%, #e5d9ce 100%);
+        }
+
+        .velora-login__story {
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            align-self: stretch;
-            min-height: min(760px, calc(100vh - 96px));
-            padding: clamp(12px, 2vw, 28px) clamp(12px, 3vw, 42px);
+            min-width: 0;
+            min-height: min(780px, calc(100svh - 40px));
+            padding: clamp(24px, 4vw, 58px);
             overflow: hidden;
-            border-radius: 22px;
+            isolation: isolate;
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 28px;
             background:
-                radial-gradient(ellipse at 18% 30%, rgba(255,245,230,.26), transparent 28%),
-                radial-gradient(ellipse at 76% 75%, rgba(87,63,42,.22), transparent 34%),
-                linear-gradient(145deg, #b8a696 0%, #d2c0b0 48%, #9e8977 100%);
+                radial-gradient(ellipse at 12% 25%, rgba(255,246,231,.28), transparent 30%),
+                radial-gradient(ellipse at 85% 80%, rgba(79,53,35,.28), transparent 34%),
+                linear-gradient(145deg, #b6a292 0%, #cbb8a7 48%, #9d8877 100%);
+            box-shadow: 0 24px 70px rgba(72,52,37,.12);
         }
 
-        .velora-auth__visual::before {
+        .velora-login__story::before {
             position: absolute;
             inset: 0;
             z-index: -1;
-            background-image:
-                radial-gradient(rgba(255,255,255,.18) .7px, transparent .7px);
+            background-image: radial-gradient(rgba(255,255,255,.2) .65px, transparent .65px);
             background-size: 5px 5px;
-            opacity: .22;
+            opacity: .25;
             content: "";
         }
 
-        .velora-auth__brand {
-            position: relative;
-            z-index: 2;
-            color: #fffaf2;
+        .velora-login__brand {
+            color: #fffaf3;
             font-family: Georgia, serif;
-            font-size: clamp(1.35rem, 2vw, 1.8rem);
+            font-size: clamp(1.25rem, 1.7vw, 1.65rem);
             font-weight: 700;
-            letter-spacing: .04em;
-            text-shadow: 0 2px 18px rgba(50,35,24,.16);
+            letter-spacing: .1em;
+            text-shadow: 0 2px 18px rgba(45,31,22,.18);
         }
 
-        .velora-auth__copy {
+        .velora-login__message {
             position: relative;
             z-index: 2;
-            max-width: 620px;
+            width: min(100%, 690px);
             margin-block: auto;
-            padding-block: 4rem;
+            padding-block: clamp(44px, 7vh, 90px);
         }
 
-        .velora-auth__copy h1 {
-            max-width: 620px;
-            margin: 0;
-            color: #fffaf2;
-            font-family: Georgia, serif;
-            font-size: clamp(3rem, 5.4vw, 5.8rem);
+        .velora-login__eyebrow {
+            margin-bottom: 18px;
+            color: rgba(255,250,243,.86);
+            font-size: .72rem;
             font-weight: 700;
-            letter-spacing: -.045em;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .velora-login__message h1 {
+            max-width: 680px;
+            margin: 0;
+            color: #fffaf3;
+            font-family: Georgia, serif;
+            font-size: clamp(3rem, 5.2vw, 5.8rem);
+            font-weight: 600;
+            letter-spacing: -.055em;
             line-height: .99;
             text-wrap: balance;
             text-shadow: 0 3px 24px rgba(48,34,24,.12);
         }
 
-        .velora-auth__copy p {
-            max-width: 440px;
-            margin-top: 1.5rem;
-            color: rgba(255,250,242,.94);
-            font-size: clamp(1rem, 1.3vw, 1.2rem);
-            line-height: 1.7;
-            text-shadow: 0 2px 14px rgba(48,34,24,.12);
+        .velora-login__message p {
+            max-width: 430px;
+            margin: 24px 0 0;
+            color: rgba(255,250,243,.92);
+            font-size: clamp(.98rem, 1.2vw, 1.12rem);
+            line-height: 1.8;
         }
 
-        .velora-auth__plant {
+        .velora-login__plant {
             position: absolute;
-            right: 2%;
-            bottom: 0;
+            right: -2%;
+            bottom: -2%;
             z-index: 1;
-            width: min(58%, 540px);
-            height: auto;
+            width: min(48%, 470px);
+            max-height: 58%;
             filter: drop-shadow(0 22px 24px rgba(57,39,24,.2));
             pointer-events: none;
         }
 
-        .velora-auth__visual-foot {
+        .velora-login__story-foot {
             position: relative;
             z-index: 2;
-            color: rgba(255,250,242,.8);
-            font-size: .72rem;
-            font-weight: 600;
+            color: rgba(255,250,243,.8);
+            font-size: .68rem;
+            font-weight: 700;
             letter-spacing: .2em;
             text-transform: uppercase;
         }
 
-        .velora-auth__panel-wrap {
+        .velora-login__form-wrap {
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: clamp(10px, 3vw, 42px);
+            justify-content: center;
+            min-width: 0;
+            padding: clamp(0px, 1.5vw, 20px);
         }
 
-        .velora-auth__panel {
-            width: min(100%, 470px);
-            padding: clamp(2rem, 4vw, 3.5rem);
-            border: 1px solid rgba(255,255,255,.7);
+        .velora-login__form-card {
+            width: 100%;
+            max-width: 440px;
+            padding: clamp(28px, 3.5vw, 48px);
+            border: 1px solid rgba(255,255,255,.82);
             border-radius: 26px;
-            background: rgba(255, 244, 235, .97);
-            box-shadow: 0 22px 70px rgba(66, 48, 34, .14);
+            background: rgba(255,248,241,.97);
+            box-shadow: 0 24px 75px rgba(66,48,34,.14);
         }
 
-        .velora-auth__panel h2 {
+        .velora-login__form-card h2 {
             margin: 0;
             color: var(--velora-ink);
             font-family: Georgia, serif;
-            font-size: clamp(1.8rem, 2.6vw, 2.25rem);
+            font-size: clamp(1.8rem, 2.3vw, 2.25rem);
             font-weight: 500;
-            letter-spacing: -.035em;
+            letter-spacing: -.04em;
+            line-height: 1.2;
             text-align: center;
         }
 
-        .velora-auth__intro {
-            margin: .65rem 0 2.1rem;
+        .velora-login__intro {
+            margin: 12px 0 30px;
             color: var(--velora-muted);
             font-size: .9rem;
-            line-height: 1.65;
+            line-height: 1.7;
             text-align: center;
         }
 
-        .velora-auth__panel .fi-fo-field-wrp-label {
+        .velora-login__form-card .fi-fo-field-wrp-label {
             color: #51483e;
             font-size: .8rem;
             font-weight: 600;
         }
 
-        .velora-auth__panel .fi-input-wrp {
-            min-height: 3.15rem;
-            border: 1px solid rgba(96, 79, 61, .08);
+        .velora-login__form-card .fi-input-wrp {
+            min-height: 3.2rem;
+            border: 1px solid rgba(96,79,61,.1);
             border-radius: 12px;
-            background: rgba(255,255,255,.92);
+            background: #fff;
             box-shadow: 0 2px 8px rgba(70,50,30,.025);
         }
 
-        .velora-auth__panel .fi-input-wrp:focus-within {
-            border-color: rgba(90,159,37,.55);
-            box-shadow: 0 0 0 3px rgba(90,159,37,.1);
+        .velora-login__form-card .fi-input-wrp:focus-within {
+            border-color: rgba(91,152,43,.62);
+            box-shadow: 0 0 0 3px rgba(91,152,43,.11);
         }
 
-        .velora-auth__panel .fi-btn {
-            min-height: 3.2rem;
-            border-radius: 11px;
+        .velora-login__form-card .fi-btn {
+            min-height: 3.25rem;
+            border: 0;
+            border-radius: 12px;
             background: var(--velora-green);
             font-weight: 700;
-            box-shadow: 0 7px 16px rgba(75,139,30,.16);
+            box-shadow: 0 8px 18px rgba(75,139,30,.18);
+            transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
         }
 
-        .velora-auth__panel .fi-btn:hover {
-            background: #4d8e1e;
+        .velora-login__form-card .fi-btn:hover {
+            background: var(--velora-green-dark);
+            box-shadow: 0 10px 22px rgba(75,139,30,.22);
+            transform: translateY(-1px);
         }
 
-        .velora-auth__panel .fi-fo-field-wrp {
-            margin-bottom: .25rem;
+        .velora-login__form-card .fi-btn:focus-visible {
+            outline: 3px solid rgba(91,152,43,.3);
+            outline-offset: 3px;
         }
 
-        .velora-auth__secure {
-            margin-top: 1.5rem;
-            color: #958a7e;
+        .velora-login__secure {
+            margin: 24px 0 0;
+            color: #978d82;
             font-size: .72rem;
+            line-height: 1.5;
             text-align: center;
         }
 
-        @media (max-width: 900px) {
-            .velora-auth {
-                grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr);
-                padding: 18px;
+        @media (max-width: 1050px) {
+            .velora-login {
+                grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+                gap: 20px;
+                padding: 20px;
             }
 
-            .velora-auth__visual {
-                min-height: calc(100vh - 36px);
+            .velora-login__story {
+                padding: 30px;
             }
 
-            .velora-auth__panel-wrap {
-                padding: 16px;
+            .velora-login__message h1 {
+                font-size: clamp(2.8rem, 5vw, 4.2rem);
             }
 
-            .velora-auth__panel {
-                padding: 2rem 1.6rem;
+            .velora-login__form-wrap {
+                padding: 0;
+            }
+
+            .velora-login__form-card {
+                padding: 30px 24px;
             }
         }
 
-        @media (max-width: 700px) {
-            body:has(.velora-auth) .fi-simple-layout,
-            body:has(.velora-auth) .fi-simple-main-ctn,
-            body:has(.velora-auth) .fi-simple-main {
-                min-height: 100vh;
+        /* Tablet and narrow laptop: stack the brand panel above the form. */
+        @media (max-width: 820px) {
+            .velora-login {
+                grid-template-columns: minmax(0, 1fr);
+                align-content: center;
+                gap: 0;
+                width: min(100%, 680px);
+                min-height: 100svh;
+                margin-inline: auto;
+                padding: clamp(14px, 3vw, 24px);
             }
 
-            .velora-auth {
+            .velora-login__story {
+                min-height: 260px;
+                padding: 24px 28px;
+                border-radius: 22px 22px 0 0;
+                box-shadow: none;
+            }
+
+            .velora-login__message {
+                width: min(75%, 500px);
+                margin-block: 28px 12px;
+                padding: 0;
+            }
+
+            .velora-login__message h1 {
+                max-width: 520px;
+                font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+            }
+
+            .velora-login__message p {
+                margin-top: 12px;
+                font-size: .92rem;
+            }
+
+            .velora-login__plant {
+                right: 0;
+                width: min(37%, 260px);
+                max-height: 78%;
+            }
+
+            .velora-login__story-foot {
+                display: none;
+            }
+
+            .velora-login__form-wrap {
+                padding: 0;
+            }
+
+            .velora-login__form-card {
+                max-width: none;
+                padding: clamp(28px, 5vw, 40px);
+                border-radius: 0 0 22px 22px;
+                box-shadow: 0 18px 48px rgba(66,48,34,.1);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body:has(.velora-login) .fi-simple-layout,
+            body:has(.velora-login) .fi-simple-main-ctn,
+            body:has(.velora-login) .fi-simple-main {
+                min-height: 100svh;
+            }
+
+            .velora-login {
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 gap: 0;
-                min-height: 100vh;
+                min-height: 100svh;
                 padding: 12px;
             }
 
-            .velora-auth__visual {
-                min-height: 230px;
+            .velora-login__story {
+                min-height: 205px;
                 flex: 0 0 auto;
                 padding: 20px;
                 border-radius: 18px 18px 0 0;
             }
 
-            .velora-auth__copy {
-                margin-block: 2.2rem 1rem;
-                padding: 0;
+            .velora-login__brand {
+                font-size: 1.2rem;
             }
 
-            .velora-auth__copy h1 {
-                max-width: 390px;
-                font-size: clamp(2.35rem, 9vw, 3.3rem);
+            .velora-login__message {
+                width: 76%;
+                margin-block: 25px 8px;
             }
 
-            .velora-auth__copy p,
-            .velora-auth__visual-foot {
+            .velora-login__eyebrow {
+                margin-bottom: 10px;
+                font-size: .6rem;
+            }
+
+            .velora-login__message h1 {
+                font-size: clamp(2.1rem, 9vw, 2.8rem);
+                line-height: 1;
+            }
+
+            .velora-login__message p {
                 display: none;
             }
 
-            .velora-auth__plant {
-                right: -2%;
-                width: 43%;
-                opacity: .9;
+            .velora-login__plant {
+                right: -4%;
+                bottom: -1%;
+                width: 39%;
+                max-height: 74%;
             }
 
-            .velora-auth__panel-wrap {
-                flex: 1 1 auto;
-                padding: 0;
-            }
-
-            .velora-auth__panel {
-                width: 100%;
-                padding: 2rem 1.4rem;
+            .velora-login__form-card {
+                padding: 28px 22px 24px;
                 border-radius: 0 0 18px 18px;
-                box-shadow: 0 18px 40px rgba(66,48,34,.1);
             }
 
-            .velora-auth__intro {
-                margin-bottom: 1.6rem;
+            .velora-login__form-card h2 {
+                font-size: 1.75rem;
+            }
+
+            .velora-login__intro {
+                margin: 9px 0 24px;
+                font-size: .84rem;
+            }
+
+            .velora-login__secure {
+                margin-top: 18px;
             }
         }
 
-        @media (max-width: 380px) {
-            .velora-auth__panel {
-                padding-inline: 1.1rem;
+        @media (max-width: 360px) {
+            .velora-login {
+                padding: 8px;
+            }
+
+            .velora-login__story {
+                min-height: 185px;
+                padding: 16px;
+            }
+
+            .velora-login__form-card {
+                padding: 24px 16px 20px;
+            }
+        }
+
+        @media (max-height: 680px) and (min-width: 521px) {
+            .velora-login {
+                min-height: 100svh;
+                padding-block: 14px;
+            }
+
+            .velora-login__story {
+                min-height: 0;
+            }
+
+            .velora-login__message {
+                padding-block: 30px;
+            }
+
+            .velora-login__message h1 {
+                font-size: clamp(2.4rem, 4.5vw, 4rem);
+            }
+
+            .velora-login__form-card {
+                padding-block: 24px;
+            }
+
+            .velora-login__intro {
+                margin-bottom: 18px;
             }
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .velora-auth__panel {
-                animation: velora-panel-in .55s ease-out both;
+            .velora-login__form-card {
+                animation: velora-login-enter .45s ease-out both;
             }
 
-            @keyframes velora-panel-in {
-                from { opacity: 0; transform: translateY(12px); }
+            @keyframes velora-login-enter {
+                from { opacity: 0; transform: translateY(10px); }
                 to { opacity: 1; transform: translateY(0); }
             }
         }
     </style>
 
-    <main class="velora-auth">
-        <section class="velora-auth__visual" aria-label="VELORA brand introduction">
-            <div class="velora-auth__brand">VELORA</div>
+    <main class="velora-login">
+        <section class="velora-login__story" aria-label="VELORA introduction">
+            <div class="velora-login__brand">VELORA</div>
 
-            <div class="velora-auth__copy">
+            <div class="velora-login__message">
+                <div class="velora-login__eyebrow">Beauty, thoughtfully selected</div>
                 <h1>Beauty begins with the little things.</h1>
-                <p>Sign in and keep your store growing, one beautiful detail at a time.</p>
+                <p>Bring every detail of your store together — products, orders, and the experience your customers love.</p>
             </div>
 
-            <div class="velora-auth__visual-foot">A little care. A lasting glow.</div>
+            <div class="velora-login__story-foot">A little care. A lasting glow.</div>
 
-            <svg class="velora-auth__plant" viewBox="0 0 520 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="velora-login__plant" viewBox="0 0 520 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <ellipse cx="278" cy="438" rx="208" ry="22" fill="#4B3424" fill-opacity=".22"/>
                 <path d="M254 270C254 211 242 159 211 117" stroke="#365D2B" stroke-width="13" stroke-linecap="round"/>
                 <path d="M257 270C262 202 298 151 345 126" stroke="#365D2B" stroke-width="13" stroke-linecap="round"/>
@@ -351,17 +485,17 @@
             </svg>
         </section>
 
-        <section class="velora-auth__panel-wrap">
-            <div class="velora-auth__panel">
-                <h2>Log in to your account</h2>
-                <p class="velora-auth__intro">Welcome back to VELORA. Enter your details to manage your store.</p>
+        <section class="velora-login__form-wrap">
+            <div class="velora-login__form-card">
+                <h2>Welcome back</h2>
+                <p class="velora-login__intro">Sign in to your VELORA workspace and keep your store running beautifully.</p>
 
                 <x-filament-panels::form wire:submit="authenticate">
                     {{ $this->form }}
                     <x-filament-panels::form.actions :actions="$this->getCachedFormActions()" />
                 </x-filament-panels::form>
 
-                <p class="velora-auth__secure">Private workspace · VELORA Store Administration</p>
+                <p class="velora-login__secure">Secure access · VELORA Store Administration</p>
             </div>
         </section>
     </main>
