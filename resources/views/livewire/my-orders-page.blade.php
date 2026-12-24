@@ -1,4 +1,4 @@
-<div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
+<div class="velora-account-page">
 
     <h1 class="text-3xl font-bold text-slate-700 dark:text-white mb-6">📦 طلباتي</h1>
 
