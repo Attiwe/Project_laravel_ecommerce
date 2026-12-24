@@ -3,14 +3,14 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ProductResource\Pages;
-use App\Filament\Resources\ProductResource\RelationManagers;
 use App\Models\Product;
-use Doctrine\DBAL\Schema\Column;
-use Filament\Forms;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\MarkdownEditor;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
@@ -20,155 +20,119 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\Section;
 use Illuminate\Support\Str;
 use Filament\Forms\Set;
-
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
-
     protected static ?string $navigationIcon = 'heroicon-o-squares-plus';
-    // protected static ?string $recordTitleAttribute = 'name';
     protected static ?int $navigationSort = 4;
+    protected static ?string $navigationLabel = 'Beauty Products';
+    protected static ?string $modelLabel = 'Beauty Product';
+    protected static ?string $pluralModelLabel = 'Beauty Products';
 
     public static function form(Form $form): Form
     {
- 
-        return $form
-        ->schema([
-            Group::make()
-                ->schema([
-                    Section::make('Product Information')
-                        ->schema([
-                            TextInput::make('name')
-                                ->required()
-                                ->maxLength(255)
-                                ->live(onBlur:true)
-                                ->reactive()
-
-                                ->afterStateUpdated(fn (string $operation, $state, Set $set) => 
-                                $operation === 'create' ? $set('slug', Str::slug($state)) : null  ),
-
-                                // ->afterStateUpdated(function (string $operation, $state, Set $set) {
-                                //     if ($operation === 'create') {
-                                //         return;
-                                //     }
-                                //     $set('slug', Str::slug($state));  
-                                // }),
-                            
-                            TextInput::make('slug')
-                                ->required()
-                                ->maxLength(255)
-                                ->disabled()
-                                ->dehydrated()
-                                ->unique(Product::class ,'slug', ignoreRecord: true ),
-                              
-                              
-                            MarkdownEditor::make('descriptian') 
-                                ->columnSpanFull()
-                                ->fileAttachmentsDirectory('products')
-                        ])
-                        ->columns(2),
-                      
-                    Section::make('Image')->schema([
-                        FileUpload::make('images')
-                            ->multiple()
-                            ->directory('products')
-                            ->maxFiles(5)
-                            ->reorderable()
-                    ]),
-                ])->columnSpan(2),
-               
+        return $form->schema([
             Group::make()->schema([
-                Section::make('Price')->schema([
-                    TextInput::make('price')
-                        ->numeric()
-                        ->prefix('Egypt')
+                Section::make('Product Information')->schema([
+                    TextInput::make('name')
+                        ->required()
+                        ->maxLength(255)
+                        ->live(onBlur: true)
+                        ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
+                    TextInput::make('slug')
+                        ->required()
+                        ->maxLength(255)
+                        ->disabled()
+                        ->dehydrated()
+                        ->unique(Product::class, 'slug', ignoreRecord: true),
+                    MarkdownEditor::make('descriptian')
+                        ->label('Product description')
+                        ->columnSpanFull(),
+                ])->columns(2),
+                Section::make('Product Images')->schema([
+                    FileUpload::make('images')
+                        ->multiple()
+                        ->image()
+                        ->directory('products')
+                        ->maxFiles(8)
+                        ->reorderable()
+                        ->required(),
                 ]),
-                Section::make('Association')->schema([
-                    Select::make('category_id')
-                        ->required()
-                        ->searchable()
-                        ->preload()
-                        ->relationship('category', 'name'),
-            
-                    Select::make('brand_id')
-                        ->required()
-                        ->searchable()
-                        ->preload()
-                        ->relationship('brand', 'name'),
-
-                      Section::make('Status')->schema([
-                            Toggle::make('in_stock') 
-                    ->required()
-                    ->default(true),
-                            
-                    Toggle::make(' 	is_active ')
-                    ->required()
-                    ->default(true),
-                       
-                    Toggle::make('is_featured ')  
-                    ->required(),
-
-                    Toggle::make('on_sale') 
-                    ->required(),
-
-                    ])   
-                ])->columnSpan(1)
-            ]) 
-  
-  
-  
-            ])->columns(3);
-    
-        
+                Section::make('Beauty Details')->schema([
+                    TextInput::make('size')->label('Size / Volume')->maxLength(100),
+                    Select::make('skin_type')->options([
+                        'all' => 'All skin types',
+                        'normal' => 'Normal',
+                        'dry' => 'Dry',
+                        'oily' => 'Oily',
+                        'combination' => 'Combination',
+                        'sensitive' => 'Sensitive',
+                    ])->searchable(),
+                    Select::make('hair_type')->options([
+                        'all' => 'All hair types',
+                        'straight' => 'Straight',
+                        'wavy' => 'Wavy',
+                        'curly' => 'Curly',
+                        'coily' => 'Coily',
+                        'dry' => 'Dry',
+                        'oily' => 'Oily',
+                    ])->searchable(),
+                    Textarea::make('ingredients')->rows(3)->columnSpanFull(),
+                    Textarea::make('usage_instructions')->rows(3)->columnSpanFull(),
+                    Textarea::make('warnings')->rows(3)->columnSpanFull(),
+                ])->columns(2),
+            ])->columnSpan(2),
+            Group::make()->schema([
+                Section::make('Pricing & Inventory')->schema([
+                    TextInput::make('price')->numeric()->prefix('EGP')->required()->minValue(0),
+                    TextInput::make('in_stock')->label('Stock quantity')->numeric()->integer()->minValue(0)->required()->default(0),
+                    TextInput::make('sku')->maxLength(100)->unique(ignoreRecord: true),
+                    TextInput::make('barcode')->maxLength(100),
+                    DatePicker::make('expiry_date')->label('Expiry date')->native(false),
+                ]),
+                Section::make('Catalog')->schema([
+                    Select::make('category_id')->required()->searchable()->preload()->relationship('category', 'name'),
+                    Select::make('brand_id')->required()->searchable()->preload()->relationship('brand', 'name'),
+                ]),
+                Section::make('Visibility')->schema([
+                    Toggle::make('is_active')->label('Active')->default(true)->required(),
+                    Toggle::make('is_featured')->label('Featured')->default(false),
+                    Toggle::make('on_sale')->label('On sale')->default(false),
+                ]),
+            ])->columnSpan(1),
+        ])->columns(3);
     }
 
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable(),
+                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('sku')->searchable()->toggleable(),
                 TextColumn::make('category.name')->searchable(),
                 TextColumn::make('brand.name')->searchable(),
-                TextColumn::make('price')
-                ->searchable()
-                ->money('Egypt'),
-                IconColumn::make('in_stock') ->boolean(),
-                IconColumn::make('is_active') ->boolean(),
-                IconColumn::make('is_featured') ->boolean(),
-                IconColumn::make('on_sale') ->boolean(),
-                TextColumn::make('created_at')
-                ->dateTime()
-                 ->sortable()
-                ->toggleable(),
-
-
-                TextColumn::make('updated_at')
-                ->dateTime()
-                 ->sortable()
-                ->toggleable()
-                // TextColumn::make('images')->searchable(),
-              
-                ])
+                TextColumn::make('price')->money('EGP')->sortable(),
+                TextColumn::make('in_stock')->label('Stock')->sortable(),
+                IconColumn::make('is_active')->boolean(),
+                IconColumn::make('is_featured')->boolean(),
+                IconColumn::make('on_sale')->boolean(),
+                TextColumn::make('created_at')->dateTime()->sortable()->toggleable(),
+            ])
             ->filters([
-               SelectFilter::make('category')
-               ->relationship('category','name'),
-
-               SelectFilter::make('brand')
-               ->relationship('brand','name')
+                SelectFilter::make('category')->relationship('category', 'name'),
+                SelectFilter::make('brand')->relationship('brand', 'name'),
+                SelectFilter::make('is_active')->options([1 => 'Active', 0 => 'Inactive']),
             ])
             ->actions([
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\ViewAction::make(),
-                    Tables\Actions\DeleteAction::make(),
                     Tables\Actions\EditAction::make(),
-
-                ])            ])
+                    Tables\Actions\DeleteAction::make(),
+                ]),
+            ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
@@ -178,9 +142,7 @@ class ProductResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array
