@@ -38,10 +38,26 @@
                 <span class="text-base font-normal text-gray-500 line-through dark:text-gray-400"></span>
               </p>
               <p class="max-w-md text-gray-700 dark:text-gray-400">
-                {{$product->descriptian }} 
-                 {!!Str::markdown($product->descriptian)!!}
+                {!! Str::markdown($product->descriptian ?? '') !!}
               </p>
             </div>
+
+              @if($product->size || $product->skin_type || $product->hair_type)
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700 dark:text-gray-300">
+                  @if($product->size)<p><strong>Size:</strong> {{ $product->size }}</p>@endif
+                  @if($product->skin_type)<p><strong>Skin type:</strong> {{ ucfirst($product->skin_type) }}</p>@endif
+                  @if($product->hair_type)<p><strong>Hair type:</strong> {{ ucfirst($product->hair_type) }}</p>@endif
+                </div>
+              @endif
+              @if($product->ingredients)
+                <div class="mt-5"><h3 class="font-semibold text-gray-900 dark:text-white">Ingredients</h3><p class="mt-1 text-gray-600 dark:text-gray-300">{{ $product->ingredients }}</p></div>
+              @endif
+              @if($product->usage_instructions)
+                <div class="mt-4"><h3 class="font-semibold text-gray-900 dark:text-white">How to use</h3><p class="mt-1 text-gray-600 dark:text-gray-300">{{ $product->usage_instructions }}</p></div>
+              @endif
+              @if($product->warnings)
+                <div class="mt-4 rounded-lg bg-amber-50 p-3 text-amber-900"><h3 class="font-semibold">Warnings</h3><p class="mt-1">{{ $product->warnings }}</p></div>
+              @endif
             <div class="w-32 mb-8">
               <label for="" class="w-full pb-1 text-xl font-semibold text-gray-700 border-b border-blue-300 dark:border-gray-600 dark:text-gray-400">Quantity</label>
               <div class="relative flex flex-row w-full h-10 mt-6 bg-transparent rounded-lg">
