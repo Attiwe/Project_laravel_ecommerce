@@ -1,138 +1,184 @@
 <?php
+
 namespace App\Helpers;
 
-use Cookie;
 use App\Models\Product;
+use Illuminate\Support\Facades\Cookie;
 
-class CartManagement {
+class CartManagement
+{
+    private const COOKIE_NAME = 'cart_items';
+    private const MAX_ITEM_QUANTITY = 99;
 
-    // Add cart items to cookie
-    static public function addItemToCart($product_id) {
-        $cart_items    = self::getCartItemsFromCookie();
-        $existing_item = null;
-        
-        foreach($cart_items as $key => $item) {
-            if($item['product_id'] == $product_id) {
-                $existing_item = $key;
-                break;
+    public static function addItemToCart($product_id)
+    {
+        $items = self::getCartItemsFromCookie();
+        $product = Product::query()->whereKey($product_id)->where('is_active', true)->first();
+
+        if (! $product || $product->in_stock < 1) {
+            return count($items);
+        }
+
+        foreach ($items as $index => $item) {
+            if ((int) $item['product_id'] === (int) $product_id) {
+                $items[$index]['quantity'] = min((int) $item['quantity'] + 1, (int) $product->in_stock, self::MAX_ITEM_QUANTITY);
+                $items[$index]['total_amount'] = round($items[$index]['quantity'] * (float) $product->price, 2);
+                self::addCartItemsToCookies($items);
+
+                return count($items);
             }
         }
 
-        if($existing_item !== null) {
-            $cart_items[$existing_item]['quantity']++;
-            $cart_items[$existing_item]['total_amount'] = $cart_items[$existing_item]['quantity'] * $cart_items[$existing_item]['unit_amount'];
-        } else {
-            $product = Product::where('id', $product_id)->first(['id', 'name', 'price', 'images']);
-            if($product) {
-                $cart_items[] = [
-                    'product_id'  => $product_id,
-                    'name'        => $product->name,
-                    'image'       => $product->images[0],
-                    'quantity'    => 1,
-                    'unit_amount' => $product->price,
-                    'total_amount'=> $product->price,
-                ];
+        $items[] = self::makeCartItem($product, 1);
+        self::addCartItemsToCookies($items);
+
+        return count($items);
+    }
+
+    public static function addItemToCartWithQty($product_id, $qty = 1)
+    {
+        $items = self::getCartItemsFromCookie();
+        $product = Product::query()->whereKey($product_id)->where('is_active', true)->first();
+
+        if (! $product || $product->in_stock < 1) {
+            return count($items);
+        }
+
+        $quantity = min(max(1, (int) $qty), (int) $product->in_stock, self::MAX_ITEM_QUANTITY);
+
+        foreach ($items as $index => $item) {
+            if ((int) $item['product_id'] === (int) $product_id) {
+                $items[$index] = self::makeCartItem($product, $quantity);
+                self::addCartItemsToCookies($items);
+
+                return count($items);
             }
         }
 
-        self::addCartItemsToCookies($cart_items);
-        return count($cart_items);
+        $items[] = self::makeCartItem($product, $quantity);
+        self::addCartItemsToCookies($items);
+
+        return count($items);
     }
 
-    static public function addItemToCartWithQty($product_id, $qty = 1) {
-        $cart_items    = self::getCartItemsFromCookie();
-        $existing_item = null;
-        
-        foreach($cart_items as $key => $item) {
-            if($item['product_id'] == $product_id) {
-                $existing_item = $key;
-                break;
+    private static function makeCartItem(Product $product, int $quantity): array
+    {
+        $unitAmount = (float) $product->price;
+
+        return [
+            'product_id' => $product->id,
+            'name' => $product->name,
+            'image' => $product->images[0] ?? null,
+            'quantity' => $quantity,
+            'unit_amount' => $unitAmount,
+            'total_amount' => round($unitAmount * $quantity, 2),
+        ];
+    }
+
+    public static function removeCartItem($product_id)
+    {
+        $items = array_values(array_filter(
+            self::getCartItemsFromCookie(),
+            fn (array $item) => (int) $item['product_id'] !== (int) $product_id
+        ));
+
+        self::addCartItemsToCookies($items);
+
+        return $items;
+    }
+
+    public static function addCartItemsToCookies($cart_items)
+    {
+        Cookie::queue(self::COOKIE_NAME, json_encode(array_values($cart_items)), 60 * 24 * 30);
+    }
+
+    public static function clearCartItems()
+    {
+        Cookie::queue(Cookie::forget(self::COOKIE_NAME));
+    }
+
+    public static function getCartItemsFromCookie(): array
+    {
+        $storedItems = json_decode(Cookie::get(self::COOKIE_NAME, '[]'), true);
+
+        if (! is_array($storedItems) || $storedItems === []) {
+            return [];
+        }
+
+        $quantities = [];
+        foreach ($storedItems as $item) {
+            $productId = filter_var($item['product_id'] ?? null, FILTER_VALIDATE_INT);
+            $quantity = filter_var($item['quantity'] ?? null, FILTER_VALIDATE_INT);
+
+            if ($productId && $quantity && $quantity > 0) {
+                $quantities[$productId] = min(($quantities[$productId] ?? 0) + $quantity, self::MAX_ITEM_QUANTITY);
             }
         }
 
-        if($existing_item !== null) {
-            $cart_items[$existing_item]['quantity'] = $qty;
-            $cart_items[$existing_item]['total_amount'] = $cart_items[$existing_item]['quantity'] * $cart_items[$existing_item]['unit_amount'];
-        } else {
-            $product = Product::where('id', $product_id)->first(['id', 'name', 'price', 'images']);
-            if($product) {
-                $cart_items[] = [
-                    'product_id'  => $product_id,
-                    'name'        => $product->name,
-                    'image'       => $product->images[0],
-                    'quantity'    => $qty,
-                    'unit_amount' => $product->price,
-                    'total_amount'=> $product->price,
-                ];
-            }
+        if ($quantities === []) {
+            return [];
         }
 
-        self::addCartItemsToCookies($cart_items);
-        return count($cart_items);
-    }
+        $products = Product::query()
+            ->whereIn('id', array_keys($quantities))
+            ->where('is_active', true)
+            ->where('in_stock', '>', 0)
+            ->get()
+            ->keyBy('id');
 
-    static public function removeCartItem($product_id) {
-        $cart_items = self::getCartItemsFromCookie();
+        $items = [];
+        foreach ($quantities as $productId => $quantity) {
+            $product = $products->get($productId);
 
-        foreach ($cart_items as $key => $item) {
-            if($item['product_id'] == $product_id) {
-                unset($cart_items[$key]);
-                break;
+            if (! $product) {
+                continue;
             }
+
+            $items[] = self::makeCartItem($product, min($quantity, (int) $product->in_stock));
         }
 
-        // تحديث الكوكيز بعد إزالة العنصر
-        self::addCartItemsToCookies($cart_items);
-        return $cart_items;
-    }
-
-    static public function addCartItemsToCookies($cart_items) {
-        Cookie::queue('cart_items', json_encode($cart_items), 60 * 24 * 30);
-    }
-
-    static public function clearCartItems() {
-        Cookie::queue(Cookie::forget('cart_items'));
-    }
-
-    static public function getCartItemsFromCookie() {
-        $cart_items = json_decode(Cookie::get('cart_items'), true);
-        return $cart_items ?: [];
-    }
-
-    static public function incrementQuentityToCartItem($product_id) {
-        $cart_items  = self::getCartItemsFromCookie();
-
-        foreach($cart_items as $key => $item) {
-            if($item['product_id'] == $product_id) {
-                $cart_items[$key]['quantity']++;
-                $cart_items[$key]['total_amount'] = $cart_items[$key]['quantity'] * $cart_items[$key]['unit_amount'];
-            }
+        if (count($items) !== count($storedItems)) {
+            self::addCartItemsToCookies($items);
         }
 
-        self::addCartItemsToCookies($cart_items);
-        return $cart_items;
+        return $items;
     }
 
-    static public function decrementQuentityToCartItem($product_id) {
-        $cart_items  = self::getCartItemsFromCookie();
+    public static function incrementQuentityToCartItem($product_id)
+    {
+        return self::addItemToCart($product_id) >= 0 ? self::getCartItemsFromCookie() : [];
+    }
 
-        foreach($cart_items as $key => $item) {
-            if($item['product_id'] == $product_id) {
-                if($cart_items[$key]['quantity'] > 1) {
-                    $cart_items[$key]['quantity']--;
-                    $cart_items[$key]['total_amount'] = $cart_items[$key]['quantity'] * $cart_items[$key]['unit_amount'];
-                } else {
-                    // إزالة العنصر إذا كانت الكمية تساوي 1 وتم الضغط على الإنقاص
-                    unset($cart_items[$key]);
-                }
+    public static function decrementQuentityToCartItem($product_id)
+    {
+        $items = self::getCartItemsFromCookie();
+
+        foreach ($items as $index => $item) {
+            if ((int) $item['product_id'] !== (int) $product_id) {
+                continue;
             }
+
+            if ($item['quantity'] <= 1) {
+                unset($items[$index]);
+            } else {
+                $items[$index]['quantity']--;
+                $items[$index]['total_amount'] = round($items[$index]['quantity'] * $items[$index]['unit_amount'], 2);
+            }
+
+            break;
         }
 
-        self::addCartItemsToCookies($cart_items);
-        return $cart_items;
+        $items = array_values($items);
+        self::addCartItemsToCookies($items);
+
+        return $items;
     }
 
-    static public function calculateGrandTotal($items) {
-        return array_sum(array_column($items, 'total_amount'));
+    public static function calculateGrandTotal($items)
+    {
+        return round(array_sum(array_map(
+            fn (array $item) => (float) ($item['total_amount'] ?? 0),
+            is_array($items) ? $items : []
+        )), 2);
     }
 }
