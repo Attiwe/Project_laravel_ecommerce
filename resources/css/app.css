@@ -239,3 +239,168 @@ footer .velora-name {
 .velora-product-rail::-webkit-scrollbar-track { background: transparent; }
 .velora-product-rail::-webkit-scrollbar-thumb { background: var(--velora-primary); border-radius: 9999px; }
 .velora-home section { scroll-margin-top: 7rem; }
+
+
+/* --------------------------------------------------------------------------
+   Velora responsive + bilingual layout refinements
+   -------------------------------------------------------------------------- */
+
+/* Prevent accidental horizontal page overflow on narrow devices. */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: 320px;
+    width: 100%;
+    overflow-x: clip;
+}
+
+#main-content,
+#main-content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img, video, iframe, svg, canvas {
+    max-width: 100%;
+}
+
+input, select, textarea, button {
+    max-width: 100%;
+}
+
+/* Use a Latin-friendly family in English while keeping Cairo for Arabic. */
+html[lang^="en"] body,
+html[lang^="en"] button,
+html[lang^="en"] input,
+html[lang^="en"] select,
+html[lang^="en"] textarea,
+html[lang^="en"] nav {
+    font-family: "Inter", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: normal;
+}
+
+html[lang^="en"] h1,
+html[lang^="en"] h2,
+html[lang^="en"] h3,
+html[lang^="en"] .font-display,
+html[lang^="en"] .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] nav {
+    font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0;
+}
+
+/* Long English labels and product names must wrap instead of stretching layouts. */
+#main-content :is(h1, h2, h3, p, a, button, label, span) {
+    overflow-wrap: anywhere;
+}
+
+#main-content :is(input, select, textarea) {
+    min-width: 0;
+}
+
+/* Keep common content containers fluid at every viewport width. */
+#main-content .max-w-7xl,
+#main-content .max-w-6xl,
+#main-content .max-w-5xl,
+#main-content .max-w-4xl {
+    width: 100%;
+}
+
+/* Product shelves should remain usable in both writing directions. */
+.velora-product-rail {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.velora-product-rail__item {
+    min-width: min(210px, 82vw);
+}
+
+/* Compact header controls on small phones. */
+@media (max-width: 639px) {
+    header .max-w-7xl {
+        padding-inline: 0.75rem;
+    }
+
+    header nav .flex.items-center.justify-between {
+        gap: 0.5rem;
+    }
+
+    header nav .flex.items-center.gap-2.sm\\:gap-4 {
+        gap: 0.35rem;
+    }
+
+    header nav a[href*="lang.switch"] {
+        padding-inline: 0.55rem;
+        white-space: nowrap;
+    }
+
+    #main-content .py-14,
+    #main-content .py-12 {
+        padding-block: 2rem;
+    }
+
+    #main-content .text-5xl {
+        font-size: clamp(1.9rem, 8vw, 2.75rem);
+        line-height: 1.15;
+    }
+
+    #main-content .text-4xl {
+        font-size: clamp(1.7rem, 7vw, 2.25rem);
+        line-height: 1.2;
+    }
+
+    .velora-product-rail {
+        gap: 0.75rem;
+    }
+
+    .velora-product-rail__item {
+        flex-basis: 78%;
+    }
+}
+
+/* Tablet: avoid cramped multi-column forms and checkout summaries. */
+@media (min-width: 640px) and (max-width: 1023px) {
+    #main-content .lg\\:sticky {
+        position: static;
+        top: auto;
+    }
+
+    #main-content .surface-card {
+        min-width: 0;
+    }
+}
+
+/* Respect device safe areas and prevent wide tables/forms from breaking mobile. */
+@supports (padding: max(0px)) {
+    body {
+        padding-inline: max(0px, env(safe-area-inset-left));
+    }
+}
+
+#main-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
