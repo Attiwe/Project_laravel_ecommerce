@@ -68,7 +68,7 @@ class Navbar extends Component
         return view('livewire.partials.navbar', [
             'searchResults' => $searchResults,
             'navCategories' => Category::where('is_active', true)->orderBy('name')->take(6)->get(),
-            'navBrands' => Brand::where('is_active', true)->orderBy('name')->take(12)->get(),
+            'navBrands' => Brand::where('is_active', true)->orderBy('name')->take(12)->get(),\n            'navConcerns' => Concern::active()->take(12)->get(),
             'announcements' => Announcement::getActiveCached(),
             'freeShippingThreshold' => StoreSetting::freeShippingThreshold(),
         ]);
