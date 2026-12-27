@@ -23,6 +23,7 @@ return [
     'wishlist' => 'المفضلة',
     'cart' => 'الحقيبة',
     'search' => 'بحث',
+    'beauty_offers' => 'عروض الجمال',
     'account' => 'حسابي',
     'login' => 'دخول',
     'register' => 'حساب جديد',

@@ -18,6 +18,7 @@ return [
     'concerns' => 'Concerns',
     'bundles' => 'Bundles',
     'build_basket' => 'Build Basket',
+    'beauty_offers' => 'Beauty Offers',
     'compare' => 'Compare',
     'faq' => 'FAQ',
     'wishlist' => 'Wishlist',
