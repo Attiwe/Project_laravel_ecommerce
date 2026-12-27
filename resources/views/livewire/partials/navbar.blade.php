@@ -35,6 +35,17 @@
         @scroll.window="scrolled = window.scrollY > 24"
         @keydown.escape.window="searchOpen = false; megaOpen = false; mobileOpen = false">
 
+    <div class="bg-velora-text text-white text-[11px] sm:text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 flex items-center justify-between gap-3">
+            <span class="font-semibold">{{ app()->getLocale() === 'ar' ? 'توصيل لجميع أنحاء مصر' : 'Delivery across Egypt' }}</span>
+            <div class="hidden sm:flex items-center gap-5 text-white/90">
+                <a wire:navigate href="{{ route('about') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'من نحن' : 'About us' }}</a>
+                <a wire:navigate href="{{ route('contact') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'تواصل معنا' : 'Contact' }}</a>
+                <a wire:navigate href="/my-orders" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'تتبع الطلب' : 'Track order' }}</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Main White Navigation Header (VINO FAST Layout Reference) -->
     <nav class="relative bg-white border-b-2 border-velora-gold transition-all duration-200"
          :class="scrolled ? 'shadow-soft' : ''"
@@ -81,56 +92,15 @@
                     </a>
                 </div>
 
-                <!-- Centered Primary Navigation (Large Clear Links) -->
-                <div class="hidden xl:flex items-center justify-center gap-6 2xl:gap-7 font-sans text-sm font-bold tracking-wide {{ $isRtl ? '' : 'uppercase' }}">
-                    <a wire:navigate href="/"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('/') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.home') }}
-                    </a>
-
-                    <a wire:navigate href="/products"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('products*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.shop') }}
-                    </a>
-
-                    <!-- Categories with Mega Menu -->
-                    <div class="relative" @mouseenter="megaOpen = true" @mouseleave="megaOpen = false">
-                        <button type="button"
-                                @click="megaOpen = !megaOpen"
-                                :aria-expanded="megaOpen.toString()"
-                                class="inline-flex items-center gap-1 py-2 border-b-2 transition duration-200 {{ request()->is('categories*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                            <span>{{ __('store.categories') }}</span>
-                            <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="megaOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <a wire:navigate href="/concerns"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('concerns*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.concerns') }}
-                    </a>
-
-                    <a wire:navigate href="/bundles"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('bundles*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.bundles') }}
-                    </a>
-
-                    <a wire:navigate href="/brands"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('brands*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.brands') }}
-                    </a>
-
-                    <a wire:navigate href="/offers"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('offers*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.offers') }}
-                    </a>
-
-                    <a wire:navigate href="/build-your-basket"
-                       class="py-2 border-b-2 transition duration-200 {{ request()->is('build-your-basket') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
-                        {{ __('store.build_basket') }}
-                    </a>
-                </div>
+                <!-- Prominent desktop search, like the reference storefront -->
+                <form action="/products" method="GET" class="hidden lg:flex flex-1 max-w-xl mx-5 relative">
+                    <input type="search" name="search" value="{{ request('search') }}"
+                           aria-label="{{ __('store.search_placeholder') }}" placeholder="{{ __('store.search_placeholder') }}"
+                           class="w-full rounded-full border border-velora-gold bg-velora-blush/40 ps-5 pe-14 py-3 text-sm text-velora-text placeholder:text-velora-text/60 focus:outline-none focus:ring-2 focus:ring-velora-primary/30 focus:border-velora-primary" />
+                    <button type="submit" aria-label="{{ __('store.search') }}" class="absolute end-1.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-velora-primary text-white flex items-center justify-center hover:bg-velora-primary-hover transition">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 5 5"/></svg>
+                    </button>
+                </form>
 
                 <!-- Right / End Utility Actions (Labeled Icons + Language Toggle + Compare) -->
                 <div class="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -215,6 +185,16 @@
                         <span class="hidden sm:inline text-[11px] font-bold tracking-wider {{ $isRtl ? '' : 'uppercase' }}">{{ __('store.cart') }}</span>
                     </a>
                 </div>
+            </div>
+
+            <div class="hidden xl:flex items-center justify-center gap-8 border-t border-velora-blush py-3 text-sm font-bold text-velora-text">
+                <a wire:navigate href="/" class="hover:text-velora-primary transition">{{ __('store.home') }}</a>
+                <a wire:navigate href="/products" class="hover:text-velora-primary transition">{{ __('store.shop') }}</a>
+                <a wire:navigate href="/categories" class="hover:text-velora-primary transition">{{ __('store.categories') }}</a>
+                <a wire:navigate href="/concerns" class="hover:text-velora-primary transition">{{ __('store.concerns') }}</a>
+                <a wire:navigate href="/brands" class="hover:text-velora-primary transition">{{ __('store.brands') }}</a>
+                <a wire:navigate href="/bundles" class="hover:text-velora-primary transition">{{ __('store.bundles') }}</a>
+                <a wire:navigate href="/offers" class="text-velora-primary hover:text-velora-text transition">{{ __('store.offers') }}</a>
             </div>
 
             <!-- Collapsible Search Bar -->
