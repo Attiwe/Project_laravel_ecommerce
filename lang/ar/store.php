@@ -14,6 +14,7 @@ return [
     'haircare' => 'العناية بالشعر',
     'makeup' => 'المكياج',
     'brands' => 'الماركات',
+    'offers' => 'العروض',
     'concerns' => 'حسب الاحتياج',
     'bundles' => 'المجموعات',
     'build_basket' => 'اصنعي روتينك',
