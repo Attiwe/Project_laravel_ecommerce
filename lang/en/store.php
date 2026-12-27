@@ -14,6 +14,7 @@ return [
     'haircare' => 'Hair Care',
     'makeup' => 'Makeup',
     'brands' => 'Brands',
+    'offers' => 'Offers',
     'concerns' => 'Concerns',
     'bundles' => 'Bundles',
     'build_basket' => 'Build Basket',
