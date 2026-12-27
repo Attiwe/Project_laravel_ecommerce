@@ -83,6 +83,11 @@
 
                 <!-- Centered Primary Navigation (Large Clear Links) -->
                 <div class="hidden xl:flex items-center justify-center gap-6 2xl:gap-7 font-sans text-sm font-bold tracking-wide {{ $isRtl ? '' : 'uppercase' }}">
+                    <a wire:navigate href="/"
+                       class="py-2 border-b-2 transition duration-200 {{ request()->is('/') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
+                        {{ __('store.home') }}
+                    </a>
+
                     <a wire:navigate href="/products"
                        class="py-2 border-b-2 transition duration-200 {{ request()->is('products*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
                         {{ __('store.shop') }}
@@ -114,6 +119,11 @@
                     <a wire:navigate href="/brands"
                        class="py-2 border-b-2 transition duration-200 {{ request()->is('brands*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
                         {{ __('store.brands') }}
+                    </a>
+
+                    <a wire:navigate href="/offers"
+                       class="py-2 border-b-2 transition duration-200 {{ request()->is('offers*') ? 'text-velora-primary border-velora-primary' : 'text-velora-text border-transparent hover:text-velora-primary' }}">
+                        {{ __('store.offers') }}
                     </a>
 
                     <a wire:navigate href="/build-your-basket"
@@ -297,6 +307,7 @@
                 <a wire:navigate href="/categories" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('categories*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.categories') }}</a>
                 <a wire:navigate href="/concerns" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('concerns*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.concerns') }}</a>
                 <a wire:navigate href="/brands" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('brands*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.brands') }}</a>
+                <a wire:navigate href="/offers" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('offers*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.offers') }}</a>
                 <a wire:navigate href="/bundles" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('bundles*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.bundles') }}</a>
                 <a wire:navigate href="/build-your-basket" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('build-your-basket') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.build_basket') }}</a>
                 <a wire:navigate href="/compare" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl hover:bg-velora-blush">{{ __('store.compare') }} ({{ $compare_count }})</a>
