@@ -30,6 +30,7 @@
                     <li><a wire:navigate href="/brands" class="hover:text-velora-blush transition">{{ __('store.brands') }}</a></li>
                     <li><a wire:navigate href="/bundles" class="hover:text-velora-blush transition">{{ __('store.bundles') }}</a></li>
                     <li><a wire:navigate href="/build-your-basket" class="hover:text-velora-blush transition">{{ __('store.build_basket') }}</a></li>
+                    <li><a wire:navigate href="{{ route('offers.index') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'العروض' : 'Offers' }}</a></li>
                 </ul>
             </div>
 
@@ -41,6 +42,9 @@
                     <li><a wire:navigate href="/policies/returns" class="hover:text-velora-blush transition">{{ __('store.returns_policy') }}</a></li>
                     <li><a wire:navigate href="/policies/refunds" class="hover:text-velora-blush transition">{{ __('store.refunds_policy') }}</a></li>
                     <li><a wire:navigate href="/policies/privacy" class="hover:text-velora-blush transition">{{ __('store.privacy_policy') }}</a></li>
+                    <li><a wire:navigate href="{{ route('about') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'من نحن' : 'About us' }}</a></li>
+                    <li><a wire:navigate href="{{ route('blog.index') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'المقالات' : 'Journal' }}</a></li>
+                    <li><a wire:navigate href="{{ route('contact') }}" class="hover:text-velora-blush transition">{{ app()->getLocale() === 'ar' ? 'تواصل معنا' : 'Contact' }}</a></li>
                 </ul>
             </div>
 
