@@ -1,27 +1,68 @@
 <?php
 
 namespace App\Livewire\Partials;
-use Livewire\Attributes\On;
 
 use App\Helpers\CartManagement;
+use App\Helpers\CompareManagement;
+use App\Models\Product;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Navbar extends Component
 {
+    public int $total_count = 0;
 
-    //Not
-    public $total_count = 0;
-    public function mount(){
-      $this ->total_count = count(CartManagement::getCartItemsFromCookie());
+    public int $compare_count = 0;
+
+    public string $searchQuery = '';
+
+    public function mount(): void
+    {
+        $this->total_count = count(CartManagement::getCartItemsFromCookie());
+        $this->compare_count = count(CompareManagement::getIds());
     }
 
-    #[on('update-cart-count')]
-    public function updateCartCount($total_count){
-        $this->total_count = $total_count ;
+    #[On('update-cart-count')]
+    public function updateCartCount(int $total_count): void
+    {
+        $this->total_count = $total_count;
+        $this->dispatch('cart-synced');
     }
-    
+
+    #[On('update-compare-count')]
+    public function updateCompareCount(int $total_count): void
+    {
+        $this->compare_count = $total_count;
+    }
+
+    public function submitSearch()
+    {
+        $term = trim($this->searchQuery);
+        if ($term === '') {
+            return $this->redirect('/products', navigate: true);
+        }
+
+        return $this->redirect('/products?search='.urlencode($term), navigate: true);
+    }
+
+    public function clearSearch(): void
+    {
+        $this->searchQuery = '';
+    }
+
     public function render()
     {
-        return view('livewire.partials.navbar');
+        $term = trim($this->searchQuery);
+        $searchResults = mb_strlen($term) >= 2
+            ? Product::active()
+                ->with(['brand:id,name'])
+                ->search($term)
+                ->take(6)
+                ->get(['id', 'name', 'slug', 'images', 'price', 'selling_price', 'brand_id', 'size'])
+            : collect();
+
+        return view('livewire.partials.navbar', [
+            'searchResults' => $searchResults,
+        ]);
     }
 }

@@ -1,287 +1,162 @@
-<div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="mb-10 pb-6 border-b border-beige">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-rosewood mb-2">{{ __('store.brand_name') }}</p>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-cocoa">{{ __('store.checkout') }}</h1>
+    </div>
 
-    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">
-        إتمام الطلب
-    </h1>
-
-    {{-- ─── رسالة الخطأ: السلة فارغة ─────────────────────────────── --}}
-    @if(empty($cart_items))
-        <div class="bg-yellow-50 border border-yellow-300 text-yellow-800 rounded-xl p-4 mb-6 flex items-center gap-3">
-            <span class="text-2xl">🛒</span>
-            <p class="font-medium">سلة التسوق فارغة! <a href="/products" class="underline text-blue-600">تصفح المنتجات</a></p>
+    @error('order')
+        <div class="mb-6 p-4 rounded-2xl bg-rosewood-tint border border-rosewood/30 text-rosewood-dark text-sm font-medium">
+            {{ $message }}
         </div>
-    @endif
+    @enderror
 
-    <div class="grid grid-cols-12 gap-6">
-
-        {{-- ════════════════════════════════════════════════════════
-             العمود الأيسر: نموذج الطلب
-        ════════════════════════════════════════════════════════ --}}
-        <div class="md:col-span-12 lg:col-span-8 col-span-12">
-            <div class="bg-white rounded-xl shadow p-6 dark:bg-slate-900">
-
-                {{-- ─── عنوان الشحن ──────────────────────── --}}
-                <h2 class="text-xl font-bold text-gray-700 dark:text-white mb-4 pb-2 border-b border-gray-200">
-                    📍 عنوان الشحن
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-6">
+            <div class="surface-card p-6 sm:p-8 space-y-5">
+                <h2 class="font-display text-xl font-bold text-cocoa pb-3 border-b border-beige">
+                    {{ __('store.shipping_address') }}
                 </h2>
 
-                <div class="grid grid-cols-2 gap-4">
-                    {{-- الاسم الأول --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="first_name">
-                            الاسم الأول <span class="text-red-500">*</span>
-                        </label>
-                        <input
-                            wire:model="first_name"
-                            id="first_name"
-                            type="text"
-                            placeholder="مثال: محمد"
-                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none
-                                   @error('first_name') border-red-500 bg-red-50 @else border-gray-300 @enderror"
-                        />
-                        @error('first_name')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="first_name">First Name *</label>
+                        <input wire:model="first_name" id="first_name" type="text" class="input-velora @error('first_name') !border-rosewood @enderror" />
+                        @error('first_name') <p class="text-xs text-rosewood-dark mt-1">{{ $message }}</p> @enderror
                     </div>
-
-                    {{-- الاسم الأخير --}}
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="last_name">
-                            الاسم الأخير <span class="text-red-500">*</span>
-                        </label>
-                        <input
-                            wire:model="last_name"
-                            id="last_name"
-                            type="text"
-                            placeholder="مثال: أحمد"
-                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none
-                                   @error('last_name') border-red-500 bg-red-50 @else border-gray-300 @enderror"
-                        />
-                        @error('last_name')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="last_name">Last Name *</label>
+                        <input wire:model="last_name" id="last_name" type="text" class="input-velora @error('last_name') !border-rosewood @enderror" />
+                        @error('last_name') <p class="text-xs text-rosewood-dark mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
-                {{-- رقم الهاتف --}}
-                <div class="mt-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="phone">
-                        رقم الهاتف (واتساب) <span class="text-red-500">*</span>
-                    </label>
-                    <input
-                        wire:model="phone"
-                        id="phone"
-                        type="tel"
-                        placeholder="مثال: 01012345678"
-                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none
-                               @error('phone') border-red-500 bg-red-50 @else border-gray-300 @enderror"
-                    />
-                    @error('phone')
-                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                    @enderror
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="phone">Phone / WhatsApp *</label>
+                    <input wire:model="phone" id="phone" type="tel" placeholder="01012345678" class="input-velora @error('phone') !border-rosewood @enderror" />
+                    @error('phone') <p class="text-xs text-rosewood-dark mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- العنوان بالتفصيل --}}
-                <div class="mt-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="street_address">
-                        العنوان بالتفصيل <span class="text-red-500">*</span>
-                    </label>
-                    <input
-                        wire:model="street_address"
-                        id="street_address"
-                        type="text"
-                        placeholder="مثال: شارع التحرير، بجوار مسجد..."
-                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none
-                               @error('street_address') border-red-500 bg-red-50 @else border-gray-300 @enderror"
-                    />
-                    @error('street_address')
-                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                {{-- المحافظة والرمز البريدي --}}
-                <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="state">
-                            المحافظة / المنطقة <span class="text-red-500">*</span>
-                        </label>
-                        <input
-                            wire:model="state"
-                            id="state"
-                            type="text"
-                            placeholder="مثال: القاهرة"
-                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none
-                                   @error('state') border-red-500 bg-red-50 @else border-gray-300 @enderror"
-                        />
-                        @error('state')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="shipping_zone_id">Governorate *</label>
+                        @if ($shippingZones->isNotEmpty())
+                            <select wire:model.live="shipping_zone_id" id="shipping_zone_id" class="input-velora">
+                                @foreach ($shippingZones as $zone)
+                                    <option value="{{ $zone->id }}">
+                                        {{ $zone->display_name }} — {{ number_format((float) $zone->shipping_fee, 0) }} EGP
+                                        @if ($zone->estimated_days) ({{ $zone->estimated_days }}) @endif
+                                    </option>
+                                @endforeach
+                            </select>
+                        @else
+                            <input wire:model="state" id="state" type="text" class="input-velora" />
+                        @endif
+                        @error('state') <p class="text-xs text-rosewood-dark mt-1">{{ $message }}</p> @enderror
                     </div>
-
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="zip_code">
-                            الرمز البريدي <span class="text-gray-400 text-xs">(اختياري)</span>
-                        </label>
-                        <input
-                            wire:model="zip_code"
-                            id="zip_code"
-                            type="text"
-                            placeholder="مثال: 11511"
-                            class="w-full rounded-lg border border-gray-300 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none"
-                        />
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="city">City / Area</label>
+                        <input wire:model="city" id="city" type="text" class="input-velora" />
                     </div>
                 </div>
 
-                {{-- ملاحظات إضافية --}}
-                <div class="mt-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-white mb-1" for="notes">
-                        ملاحظات إضافية <span class="text-gray-400 text-xs">(اختياري)</span>
-                    </label>
-                    <textarea
-                        wire:model="notes"
-                        id="notes"
-                        rows="3"
-                        placeholder="أي تعليمات خاصة للتوصيل أو الطلب..."
-                        class="w-full rounded-lg border border-gray-300 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none resize-none"
-                    ></textarea>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="street_address">Street Address *</label>
+                    <input wire:model="street_address" id="street_address" type="text" class="input-velora @error('street_address') !border-rosewood @enderror" />
+                    @error('street_address') <p class="text-xs text-rosewood-dark mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- ─── طريقة الدفع ──────────────────────── --}}
-                <div class="mt-6">
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-white mb-3">
-                        💳 طريقة الدفع
-                    </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="zip_code">Postal Code</label>
+                        <input wire:model="zip_code" id="zip_code" type="text" class="input-velora" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-cocoa-muted mb-1.5" for="notes">Delivery Notes</label>
+                        <input wire:model="notes" id="notes" type="text" class="input-velora" />
+                    </div>
+                </div>
+            </div>
 
-                    <div class="grid grid-cols-1 gap-3">
-                        {{-- الدفع عند الاستلام --}}
-                        <label class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer transition-all
-                                      border-green-500 bg-green-50 dark:bg-green-900/20">
-                            <input
-                                wire:model="payment_method"
-                                type="radio"
-                                value="cod"
-                                class="w-4 h-4 text-green-600"
-                                checked
-                            />
+            <div class="surface-card p-6 sm:p-8 space-y-4">
+                <h2 class="font-display text-xl font-bold text-cocoa pb-3 border-b border-beige">
+                    {{ __('store.payment_method') }}
+                </h2>
+                <div class="grid gap-3">
+                    @foreach ($paymentMethods as $key => $method)
+                        <label class="flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition {{ $payment_method === $key ? 'border-rosewood bg-blush-tint' : 'border-beige hover:border-beige-dark' }}">
+                            <input wire:model.live="payment_method" type="radio" value="{{ $key }}" class="mt-1 text-rosewood focus:ring-rosewood" />
                             <div>
-                                <p class="font-bold text-gray-800 dark:text-white">💵 الدفع عند الاستلام (Cash on Delivery)</p>
-                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                                    ستتلقى مكالمة أو رسالة واتساب لتأكيد طلبك قبل الشحن.
-                                </p>
+                                <p class="text-sm font-semibold text-cocoa">{{ $method['label'] }}</p>
+                                @if (($method['fee'] ?? 0) > 0)
+                                    <p class="text-xs text-cocoa-muted mt-0.5">+ {{ Number::currency((float) $method['fee'], 'EGP') }}</p>
+                                @endif
                             </div>
                         </label>
-                    </div>
-
-                    {{-- تنبيه مميز --}}
-                    <div class="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3 dark:bg-blue-900/20 dark:border-blue-700">
-                        <span class="text-2xl mt-0.5">📞</span>
-                        <div>
-                            <p class="font-semibold text-blue-800 dark:text-blue-300">كيف تتم عملية التأكيد؟</p>
-                            <p class="text-sm text-blue-700 dark:text-blue-400 mt-1">
-                                بعد تسجيل طلبك، سيتواصل معك فريقنا على رقم هاتفك خلال <strong>24 ساعة</strong>
-                                عبر الهاتف أو واتساب لتأكيد الطلب وترتيب التوصيل.
-                            </p>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
-
             </div>
         </div>
 
-        {{-- ════════════════════════════════════════════════════════
-             العمود الأيمن: ملخص الطلب
-        ════════════════════════════════════════════════════════ --}}
-        <div class="md:col-span-12 lg:col-span-4 col-span-12">
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-32">
+            <x-free-shipping-bar :subtotal="max(0, $subtotal - $discount_amount)" />
 
-            {{-- ─── ملخص الأسعار ─────────────────────────── --}}
-            <div class="bg-white rounded-xl shadow p-5 dark:bg-slate-900">
-                <h2 class="text-xl font-bold text-gray-700 dark:text-white mb-4 pb-2 border-b border-gray-200">
-                    🧾 ملخص الطلب
-                </h2>
-
-                <div class="flex justify-between mb-2 text-gray-600 dark:text-gray-300">
-                    <span>المجموع الفرعي</span>
-                    <span>{{ number_format($grand_total, 2) }} ج.م</span>
-                </div>
-                <div class="flex justify-between mb-2 text-gray-600 dark:text-gray-300">
-                    <span>الضرائب</span>
-                    <span>0.00 ج.م</span>
-                </div>
-                <div class="flex justify-between mb-2 text-gray-600 dark:text-gray-300">
-                    <span>تكلفة الشحن</span>
-                    <span class="text-green-600 font-semibold">مجاني</span>
-                </div>
-                <hr class="my-3 border-gray-200">
-                <div class="flex justify-between font-bold text-lg text-gray-800 dark:text-white">
-                    <span>الإجمالي 💰</span>
-                    <span class="text-green-600">{{ number_format($grand_total, 2) }} ج.م</span>
-                </div>
-            </div>
-
-            {{-- ─── زر الطلب ────────────────────────────────── --}}
-            <button
-                wire:click="placeOrder"
-                wire:loading.attr="disabled"
-                wire:loading.class="opacity-60 cursor-not-allowed"
-                id="place-order-btn"
-                class="bg-green-500 mt-4 w-full p-4 rounded-xl text-lg font-bold text-white
-                       hover:bg-green-600 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
-            >
-                <span wire:loading.remove wire:target="placeOrder">
-                    ✅ تأكيد وإرسال الطلب
-                </span>
-                <span wire:loading wire:target="placeOrder" class="flex items-center gap-2">
-                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
-                    </svg>
-                    جاري تسجيل الطلب...
-                </span>
-            </button>
-
-            {{-- ─── محتويات السلة ────────────────────────── --}}
-            <div class="bg-white mt-4 rounded-xl shadow p-5 dark:bg-slate-900">
-                <h2 class="text-xl font-bold text-gray-700 dark:text-white mb-4 pb-2 border-b border-gray-200">
-                    🛍️ منتجات الطلب
-                </h2>
-
-                @if(!empty($cart_items))
-                    <ul class="divide-y divide-gray-100 dark:divide-gray-700" role="list">
-                        @foreach($cart_items as $item)
-                            <li class="py-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="flex-shrink-0">
-                                        @if(!empty($item['image']))
-                                            <img
-                                                src="{{ asset('storage/' . $item['image']) }}"
-                                                alt="{{ $item['name'] }}"
-                                                class="w-12 h-12 rounded-lg object-cover border border-gray-200"
-                                                onerror="this.src='https://via.placeholder.com/48'"
-                                            />
-                                        @else
-                                            <div class="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center text-gray-400 text-xl">📦</div>
-                                        @endif
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-sm font-medium text-gray-900 dark:text-white truncate">
-                                            {{ $item['name'] }}
-                                        </p>
-                                        <p class="text-xs text-gray-500 dark:text-gray-400">
-                                            الكمية: {{ $item['quantity'] }} × {{ number_format($item['unit_amount'], 2) }} ج.م
-                                        </p>
-                                    </div>
-                                    <div class="font-semibold text-gray-900 dark:text-white whitespace-nowrap">
-                                        {{ number_format($item['total_amount'], 2) }} ج.م
-                                    </div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
+            <div class="surface-card p-5">
+                <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-gold-dark mb-3">{{ __('store.coupon_code') }}</h3>
+                @if ($applied_coupon_code)
+                    <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-sage-tint border border-sage/40 text-sage-dark text-sm">
+                        <span class="font-semibold">{{ $applied_coupon_code }} (−{{ Number::currency($discount_amount, 'EGP') }})</span>
+                        <button wire:click="removeCoupon" type="button" class="text-xs underline">{{ __('store.remove') }}</button>
+                    </div>
                 @else
-                    <p class="text-gray-400 text-center py-4">لا توجد منتجات في السلة</p>
+                    <div class="flex gap-2">
+                        <input wire:model="coupon_code" type="text" placeholder="WELCOME10" class="input-velora !py-2 uppercase" />
+                        <button wire:click="applyCoupon" type="button" class="btn-outline !py-2 !px-4 !text-xs shrink-0">
+                            {{ __('store.apply') }}
+                        </button>
+                    </div>
                 @endif
+                @if ($coupon_error) <p class="text-xs text-rosewood-dark mt-2">{{ $coupon_error }}</p> @endif
+                @if ($coupon_success) <p class="text-xs text-sage-dark mt-2">{{ $coupon_success }}</p> @endif
             </div>
 
-        </div>
+            <div class="surface-card p-6 space-y-3">
+                <h2 class="font-display text-xl font-bold text-cocoa pb-3 border-b border-beige">
+                    {{ __('store.order_summary') }}
+                </h2>
+
+                <div class="space-y-2.5 max-h-56 overflow-y-auto pb-3 border-b border-beige">
+                    @foreach ($cart_items as $item)
+                        <div class="flex items-center justify-between gap-3 text-xs">
+                            <span class="text-cocoa truncate">{{ $item['quantity'] }}× {{ $item['name'] }}</span>
+                            <span class="font-semibold text-cocoa shrink-0 tabular-nums">{{ Number::currency((float) $item['total_amount'], 'EGP') }}</span>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="flex justify-between text-sm text-cocoa-muted">
+                    <span>{{ __('store.subtotal') }}</span>
+                    <span class="tabular-nums">{{ Number::currency($subtotal, 'EGP') }}</span>
+                </div>
+                @if ($discount_amount > 0)
+                    <div class="flex justify-between text-sm text-rosewood font-medium">
+                        <span>{{ __('store.discount') }}</span>
+                        <span class="tabular-nums">−{{ Number::currency($discount_amount, 'EGP') }}</span>
+                    </div>
+                @endif
+                <div class="flex justify-between text-sm text-cocoa-muted">
+                    <span>{{ __('store.shipping') }}</span>
+                    <span class="tabular-nums">{{ $shipping_amount > 0 ? Number::currency($shipping_amount, 'EGP') : __('store.free') }}</span>
+                </div>
+                <div class="pt-3 border-t border-beige flex justify-between items-baseline">
+                    <span class="font-semibold text-cocoa">{{ __('store.total') }}</span>
+                    <span class="text-2xl font-bold text-cocoa tabular-nums">{{ Number::currency($grand_total, 'EGP') }}</span>
+                </div>
+
+                <button wire:click="placeOrder" wire:loading.attr="disabled" class="btn-velora w-full !py-3.5 mt-3">
+                    <span wire:loading.remove wire:target="placeOrder">{{ __('store.place_order') }}</span>
+                    <span wire:loading wire:target="placeOrder">{{ __('store.adding') }}</span>
+                </button>
+            </div>
+        </aside>
     </div>
 </div>

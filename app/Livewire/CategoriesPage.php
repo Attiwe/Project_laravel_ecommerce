@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 
  
 
-#[Title('Categories Page - Shopping')]
+#[Title('Categories — Velora')]
 class CategoriesPage extends Component
 {
     public function render()

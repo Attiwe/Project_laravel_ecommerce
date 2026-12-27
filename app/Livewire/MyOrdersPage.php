@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('طلباتي')]
+#[Title('My Orders — Velora')]
 class MyOrdersPage extends Component
 {
     public function render()

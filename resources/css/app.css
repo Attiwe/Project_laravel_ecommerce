@@ -1,3 +1,139 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    /* Velora brand tokens — GlowCare-inspired palette */
+    --velora-bg: #FFFFFF;
+    --velora-blush: #FDE7EF;
+    --velora-peach: #FDE7EF;
+    --velora-primary: #E5316E;
+    --velora-primary-hover: #C4205A;
+    --velora-gold: #F8C9D9;
+    --velora-text: #14142B;
+
+    --velora-button: #E5316E;
+    --velora-footer: #14142B;
+
+    /* RGB Channels for Tailwind */
+    --velora-bg-rgb: 255 255 255;
+    --velora-blush-rgb: 253 231 239;
+    --velora-peach-rgb: 253 231 239;
+    --velora-primary-rgb: 229 49 110;
+    --velora-primary-hover-rgb: 196 32 90;
+    --velora-gold-rgb: 248 201 217;
+    --velora-text-rgb: 20 20 43;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--velora-bg);
+        color: var(--velora-text);
+        font-size: 16px;
+    }
+
+    body {
+        background-color: var(--velora-bg);
+        color: var(--velora-text);
+        font-family: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        @apply antialiased overflow-x-hidden;
+    }
+
+    h1, h2, h3, h4, .font-display, .font-serif {
+        font-family: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] nav,
+    html[dir="rtl"] button,
+    html[dir="rtl"] input,
+    html[dir="rtl"] select,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] .font-display,
+    html[dir="rtl"] .font-serif {
+        font-family: "Cairo", sans-serif;
+        letter-spacing: 0;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--velora-primary);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn-primary,
+    .btn-velora,
+    .btn-rose,
+    .btn-rosewood,
+    .btn-olive {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E5316E] text-white text-sm sm:text-base font-bold shadow-sm transition-all duration-200 hover:bg-[#C4205A] hover:shadow-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#F3D5E0] text-[#14142B] bg-white text-sm sm:text-base font-bold transition-all duration-200 hover:border-[#E5316E] hover:text-[#E5316E] hover:bg-[#FDE7EF]/40 active:scale-[0.98];
+    }
+
+    .btn-hero-contrast {
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#E5316E] border border-[#FDE7EF] text-sm sm:text-base font-bold shadow-soft transition-all duration-200 hover:bg-[#FDE7EF] hover:text-[#C4205A] active:scale-[0.98];
+    }
+
+    .input-velora,
+    .input-botanical {
+        @apply w-full rounded-2xl border border-[#F0D6E0] bg-white px-4 py-2.5 text-sm sm:text-base text-[#14142B] placeholder:text-[#14142B]/50 transition duration-200 focus:border-[#E5316E] focus:ring-2 focus:ring-[#E5316E]/20 focus:outline-none;
+    }
+
+    .surface-card {
+        @apply bg-white border border-[#F3E4EA] rounded-2xl shadow-card;
+    }
+
+    .velora-pill {
+        @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDE7EF] text-[#E5316E] text-xs font-bold tracking-wide;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--velora-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--velora-primary);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--velora-primary-hover);
+}
+
+/* Footer */
+footer {
+    background-color: var(--velora-footer) !important;
+}

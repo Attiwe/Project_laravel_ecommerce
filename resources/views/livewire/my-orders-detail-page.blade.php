@@ -1,197 +1,85 @@
-<div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-  <h1 class="text-4xl font-bold text-slate-500">Order Details</h1>
-
-  <!-- Grid -->
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-5">
-    <!-- Card -->
-    <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
-      <div class="p-4 md:p-5 flex gap-x-4">
-        <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
-          <svg class="flex-shrink-0 size-5 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10 pb-6 border-b border-beige">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-rosewood mb-2">{{ __('store.my_orders') }}</p>
+            <h1 class="font-display text-4xl font-bold text-cocoa">Order #{{ $order->id }}</h1>
         </div>
-
-        <div class="grow">
-          <div class="flex items-center gap-x-2">
-            <p class="text-xs uppercase tracking-wide text-gray-500">
-              Customer
-            </p>
-          </div>
-          <div class="mt-1 flex items-center gap-x-2">
-            <div>Jace Grimes</div>
-          </div>
-        </div>
-      </div>
+        <a wire:navigate href="/my-orders" class="btn-outline !py-2 !px-5 !text-xs">← {{ __('store.my_orders') }}</a>
     </div>
-    <!-- End Card -->
 
-    <!-- Card -->
-    <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
-      <div class="p-4 md:p-5 flex gap-x-4">
-        <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
-          <svg class="flex-shrink-0 size-5 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 22h14" />
-            <path d="M5 2h14" />
-            <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
-            <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
-          </svg>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div class="surface-card p-6">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-cocoa-light mb-2">Status</p>
+            <x-status-badge :status="$order->status" type="order" />
+            <p class="text-xs text-cocoa-light mt-3">{{ $order->created_at->format('d M Y, H:i') }}</p>
         </div>
 
-        <div class="grow">
-          <div class="flex items-center gap-x-2">
-            <p class="text-xs uppercase tracking-wide text-gray-500">
-              Order Date
-            </p>
-          </div>
-          <div class="mt-1 flex items-center gap-x-2">
-            <h3 class="text-xl font-medium text-gray-800 dark:text-gray-200">
-              17-02-2024
-            </h3>
-          </div>
+        <div class="surface-card p-6">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-cocoa-light mb-2">{{ __('store.payment_method') }}</p>
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-bold uppercase text-cocoa">{{ $order->payment_method }}</span>
+                <x-status-badge :status="$order->payment_status" type="payment" />
+            </div>
+            @if ($order->payment_reference)
+                <p class="text-xs text-cocoa-light mt-3">Ref: {{ $order->payment_reference }}</p>
+            @endif
         </div>
-      </div>
+
+        <div class="surface-card p-6">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-cocoa-light mb-2">{{ __('store.shipping_address') }}</p>
+            @if ($order->address)
+                <p class="text-sm font-semibold text-cocoa">{{ $order->address->full_name }}</p>
+                <p class="text-xs text-cocoa-muted mt-1">{{ $order->address->street_address }}</p>
+                <p class="text-xs text-cocoa-muted">{{ $order->address->city }}, {{ $order->address->state }} {{ $order->address->Zip_code }}</p>
+                <p class="text-xs text-rosewood font-semibold mt-1">{{ $order->address->phone }}</p>
+            @endif
+        </div>
     </div>
-    <!-- End Card -->
 
-    <!-- Card -->
-    <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
-      <div class="p-4 md:p-5 flex gap-x-4">
-        <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
-          <svg class="flex-shrink-0 size-5 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
-            <path d="m12 12 4 10 1.7-4.3L22 16Z" />
-          </svg>
+    <div class="surface-card p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-bold text-cocoa mb-5">Items</h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-beige text-sm">
+                <thead>
+                    <tr class="text-[11px] uppercase tracking-[0.16em] text-cocoa-light">
+                        <th class="py-3 text-start">Product</th>
+                        <th class="py-3 text-start">Qty</th>
+                        <th class="py-3 text-start">Unit</th>
+                        <th class="py-3 text-end">{{ __('store.total') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-beige/70">
+                    @foreach ($order->items as $item)
+                        <tr>
+                            <td class="py-4 font-semibold text-cocoa">{{ $item->product->name ?? 'Product' }}</td>
+                            <td class="py-4 text-cocoa-muted">{{ $item->quantity }}</td>
+                            <td class="py-4 text-cocoa-muted tabular-nums">{{ Number::currency((float) $item->unit_amount, 'EGP') }}</td>
+                            <td class="py-4 text-end font-bold text-cocoa tabular-nums">{{ Number::currency((float) $item->total_amount, 'EGP') }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
 
-        <div class="grow">
-          <div class="flex items-center gap-x-2">
-            <p class="text-xs uppercase tracking-wide text-gray-500">
-              Order Status
-            </p>
-          </div>
-          <div class="mt-1 flex items-center gap-x-2">
-            <span class="bg-yellow-500 py-1 px-3 rounded text-white shadow">Processing</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- End Card -->
-
-    <!-- Card -->
-    <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
-      <div class="p-4 md:p-5 flex gap-x-4">
-        <div class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
-          <svg class="flex-shrink-0 size-5 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z" />
-            <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
-            <path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2" />
-            <path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2" />
-          </svg>
-        </div>
-
-        <div class="grow">
-          <div class="flex items-center gap-x-2">
-            <p class="text-xs uppercase tracking-wide text-gray-500">
-              Payment Status
-            </p>
-          </div>
-          <div class="mt-1 flex items-center gap-x-2">
-            <span class="bg-green-500 py-1 px-3 rounded text-white shadow">Paid</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- End Card -->
-  </div>
-  <!-- End Grid -->
-
-  <div class="flex flex-col md:flex-row gap-4 mt-4">
-    <div class="md:w-3/4">
-      <div class="bg-white overflow-x-auto rounded-lg shadow-md p-6 mb-4">
-        <table class="w-full">
-          <thead>
-            <tr>
-              <th class="text-left font-semibold">Product</th>
-              <th class="text-left font-semibold">Price</th>
-              <th class="text-left font-semibold">Quantity</th>
-              <th class="text-left font-semibold">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-
-            <!--[if BLOCK]><![endif]-->
-            <tr wire:key="53">
-              <td class="py-4">
-                <div class="flex items-center">
-                  <img class="h-16 w-16 mr-4" src="http://localhost:8000/storage/products/01HND3J5XS7ZC5J84BK5YDM6Z2.jpg" alt="Product image">
-                  <span class="font-semibold">Samsung Galaxy Watch6</span>
+        <div class="mt-6 max-w-xs ms-auto space-y-2 text-sm pt-4 border-t border-beige">
+            <div class="flex justify-between text-cocoa-muted">
+                <span>{{ __('store.subtotal') }}</span>
+                <span class="tabular-nums">{{ Number::currency((float) ($order->subtotal ?: $order->grand_total), 'EGP') }}</span>
+            </div>
+            @if ((float) $order->discount_amount > 0)
+                <div class="flex justify-between text-rosewood font-medium">
+                    <span>{{ __('store.discount') }} {{ $order->coupon_code ? "({$order->coupon_code})" : '' }}</span>
+                    <span class="tabular-nums">−{{ Number::currency((float) $order->discount_amount, 'EGP') }}</span>
                 </div>
-              </td>
-              <td class="py-4">₹29,999.00</td>
-              <td class="py-4">
-                <span class="text-center w-8">1</span>
-              </td>
-              <td class="py-4">₹29,999.00</td>
-            </tr>
-            <tr wire:key="54">
-              <td class="py-4">
-                <div class="flex items-center">
-                  <img class="h-16 w-16 mr-4" src="http://localhost:8000/storage/products/01HND30J0P7C6MWQ1XQK7YDQKA.jpg" alt="Product image">
-                  <span class="font-semibold">Samsung Galaxy Book3</span>
-                </div>
-              </td>
-              <td class="py-4">₹75,000.00</td>
-              <td class="py-4">
-                <span class="text-center w-8">5</span>
-              </td>
-              <td class="py-4">₹375,000.00</td>
-            </tr>
-            <!--[if ENDBLOCK]><![endif]-->
-
-          </tbody>
-        </table>
-      </div>
-
-      <div class="bg-white overflow-x-auto rounded-lg shadow-md p-6 mb-4">
-        <h1 class="font-3xl font-bold text-slate-500 mb-3">Shipping Address</h1>
-        <div class="flex justify-between items-center">
-          <div>
-            <p>42227 Zoila Glens, Oshkosh, Michigan, 55928</p>
-          </div>
-          <div>
-            <p class="font-semibold">Phone:</p>
-            <p>023-509-0009</p>
-          </div>
+            @endif
+            <div class="flex justify-between text-cocoa-muted">
+                <span>{{ __('store.shipping') }}</span>
+                <span class="tabular-nums">{{ Number::currency((float) $order->shipping_amount, 'EGP') }}</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-cocoa pt-2 border-t border-beige">
+                <span>{{ __('store.total') }}</span>
+                <span class="tabular-nums">{{ Number::currency((float) $order->grand_total, $order->currency ?? 'EGP') }}</span>
+            </div>
         </div>
-      </div>
-
     </div>
-    <div class="md:w-1/4">
-      <div class="bg-white rounded-lg shadow-md p-6">
-        <h2 class="text-lg font-semibold mb-4">Summary</h2>
-        <div class="flex justify-between mb-2">
-          <span>Subtotal</span>
-          <span>₹404,999.00</span>
-        </div>
-        <div class="flex justify-between mb-2">
-          <span>Taxes</span>
-          <span>₹0.00</span>
-        </div>
-        <div class="flex justify-between mb-2">
-          <span>Shipping</span>
-          <span>₹0.00</span>
-        </div>
-        <hr class="my-2">
-        <div class="flex justify-between mb-2">
-          <span class="font-semibold">Grand Total</span>
-          <span class="font-semibold">₹404,999.00</span>
-        </div>
-
-      </div>
-    </div>
-  </div>
 </div>
