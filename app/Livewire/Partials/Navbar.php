@@ -7,6 +7,7 @@ use App\Helpers\CompareManagement;
 use App\Models\Announcement;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Concern;
 use App\Models\Product;
 use App\Models\StoreSetting;
 use Livewire\Attributes\On;
