@@ -190,7 +190,17 @@
             <div class="hidden xl:flex items-center justify-center gap-8 border-t border-velora-blush py-3 text-sm font-bold text-velora-text">
                 <a wire:navigate href="/" class="hover:text-velora-primary transition">{{ __('store.home') }}</a>
                 <a wire:navigate href="/products" class="hover:text-velora-primary transition">{{ __('store.shop') }}</a>
-                <a wire:navigate href="/categories" class="hover:text-velora-primary transition">{{ __('store.categories') }}</a>
+                <div class="relative" @mouseenter="megaOpen = true" @mouseleave="megaOpen = false">
+                    <button type="button"
+                            @click="megaOpen = !megaOpen"
+                            :aria-expanded="megaOpen.toString()"
+                            class="inline-flex items-center gap-2 hover:text-velora-primary transition {{ request()->is('categories*') ? 'text-velora-primary' : '' }}">
+                        {{ __('store.categories') }}
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="megaOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                </div>
                 <a wire:navigate href="/concerns" class="hover:text-velora-primary transition">{{ __('store.concerns') }}</a>
                 <a wire:navigate href="/brands" class="hover:text-velora-primary transition">{{ __('store.brands') }}</a>
                 <a wire:navigate href="/bundles" class="hover:text-velora-primary transition">{{ __('store.bundles') }}</a>
@@ -284,7 +294,29 @@
             <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1.5 text-base font-bold text-velora-text">
                 <a wire:navigate href="/" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('/') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.home') }}</a>
                 <a wire:navigate href="/products" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('products*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.shop') }}</a>
-                <a wire:navigate href="/categories" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('categories*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.categories') }}</a>
+                <div x-data="{ mobileCategoriesOpen: {{ request()->is('categories*') ? 'true' : 'false' }} }" class="rounded-xl">
+                    <button type="button"
+                            @click="mobileCategoriesOpen = !mobileCategoriesOpen"
+                            :aria-expanded="mobileCategoriesOpen.toString()"
+                            class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl {{ request()->is('categories*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">
+                        <span>{{ __('store.categories') }}</span>
+                        <svg class="w-4 h-4 transition-transform duration-200" :class="mobileCategoriesOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                    </button>
+                    <div x-show="mobileCategoriesOpen" x-collapse x-cloak class="mt-1 ms-3 ps-3 border-s-2 border-velora-gold flex flex-col gap-1">
+                        @foreach ($navCategories as $cat)
+                            <a wire:navigate href="/products?selected_catagres[0]={{ $cat->id }}" @click="mobileOpen = false" class="flex items-center gap-3 py-2 px-3 rounded-lg text-sm font-semibold hover:bg-velora-blush transition">
+                                @php
+                                    $catImg = $cat->image
+                                        ? (str_starts_with($cat->image, 'http') ? $cat->image : asset('storage/' . $cat->image))
+                                        : ($categoryImages[$cat->slug] ?? $placeholderImg);
+                                @endphp
+                                <img src="{{ $catImg }}" alt="{{ $cat->name }}" onerror="this.onerror=null;this.src='{{ $placeholderImg }}';" class="w-9 h-9 rounded-lg object-cover border border-velora-gold/50" loading="lazy" />
+                                <span>{{ $cat->name }}</span>
+                            </a>
+                        @endforeach
+                        <a wire:navigate href="/categories" @click="mobileOpen = false" class="py-2 px-3 text-xs font-bold text-velora-primary">{{ __('store.view_all') }}</a>
+                    </div>
+                </div>
                 <a wire:navigate href="/concerns" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('concerns*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.concerns') }}</a>
                 <a wire:navigate href="/brands" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('brands*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.brands') }}</a>
                 <a wire:navigate href="/offers" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('offers*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.offers') }}</a>
