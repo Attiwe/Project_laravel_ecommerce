@@ -5,10 +5,14 @@ namespace App\Livewire;
 use App\Helpers\CartManagement;
 use App\Helpers\CompareManagement;
 use App\Livewire\Partials\Navbar;
+use App\Models\Announcement;
+use App\Models\Brand;
 use App\Models\Bundle;
 use App\Models\Category;
+use App\Models\Concern;
 use App\Models\HeroSlide;
 use App\Models\Product;
+use App\Models\StoreSetting;
 use App\Models\Wishlist;
 use Illuminate\Support\Facades\Auth;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
@@ -144,13 +148,33 @@ class HomePage extends Component
             ->take(5)
             ->get();
 
+        $featuredProducts = $baseProductQuery()
+            ->where('is_featured', true)
+            ->latest()
+            ->take(8)
+            ->get();
+
+        $concerns = Concern::active()->take(8)->get();
+        $bundles = Bundle::active()->where('is_featured', true)->with('items.product')->take(3)->get();
+        $newArrivals = $baseProductQuery()->latest()->take(8)->get();
+        $trendingProducts = $baseProductQuery()->trending()->take(8)->get();
+        $dailyEssentials = $baseProductQuery()->dailyEssentials()->latest()->take(8)->get();
+        $brands = Brand::where('is_active', true)->orderBy('name')->take(8)->get();
+
         $onSaleCount = Product::active()->where('on_sale', true)->count();
         $activeBundlesCount = Bundle::active()->count();
 
         return view('livewire.home-page', [
-            'heroSlide' => $heroSlide,
+            'heroSlides' => [$heroSlide],
             'categories' => $categories,
             'bestSellers' => $bestSellers,
+            'featuredProducts' => $featuredProducts,
+            'concerns' => $concerns,
+            'bundles' => $bundles,
+            'newArrivals' => $newArrivals,
+            'trendingProducts' => $trendingProducts,
+            'dailyEssentials' => $dailyEssentials,
+            'brands' => $brands,
             'onSaleCount' => $onSaleCount,
             'activeBundlesCount' => $activeBundlesCount,
             'wishlistIds' => $wishlistIds,
