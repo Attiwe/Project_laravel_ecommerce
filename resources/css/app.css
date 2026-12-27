@@ -210,3 +210,32 @@ footer :is(h2, h3, h4, p, li, a, span) {
 footer .velora-name {
     color: #FFFFFF !important;
 }
+
+/* V2 storefront layout: compact editorial spacing and horizontal product shelves */
+.velora-product-rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1px;
+    padding: 0.25rem 0 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--velora-primary) transparent;
+}
+.velora-product-rail__item {
+    flex: 0 0 78%;
+    max-width: 285px;
+    min-width: 210px;
+    scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+    .velora-product-rail__item { flex-basis: 42%; max-width: 300px; }
+}
+@media (min-width: 1024px) {
+    .velora-product-rail__item { flex-basis: 24%; }
+}
+.velora-product-rail::-webkit-scrollbar { height: 6px; }
+.velora-product-rail::-webkit-scrollbar-track { background: transparent; }
+.velora-product-rail::-webkit-scrollbar-thumb { background: var(--velora-primary); border-radius: 9999px; }
+.velora-home section { scroll-margin-top: 7rem; }
