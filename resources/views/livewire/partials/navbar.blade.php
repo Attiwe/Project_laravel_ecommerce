@@ -95,7 +95,7 @@
                 </div>
 
                 <!-- Prominent desktop search, like the reference storefront -->
-                <form action="/products" method="GET" class="hidden lg:flex flex-1 max-w-xl mx-5 relative">
+                <form action="/products" method="GET" class="hidden xl:flex flex-1 max-w-xl mx-5 relative">
                     <input type="search" name="search" value="{{ request('search') }}"
                            aria-label="{{ __('store.search_placeholder') }}" placeholder="{{ __('store.search_placeholder') }}"
                            class="w-full rounded-full border border-velora-gold bg-velora-blush/40 ps-5 pe-14 py-3 text-sm text-velora-text placeholder:text-velora-text/60 focus:outline-none focus:ring-2 focus:ring-velora-primary/30 focus:border-velora-primary" />
