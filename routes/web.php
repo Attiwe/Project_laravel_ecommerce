@@ -85,4 +85,5 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/cancel', CancelPage::class)->name('checkout.cancel');
+Route::get('/Success', SuccessPage::class)->name('checkout.success.legacy');
 Route::get('/success', SuccessPage::class)->name('checkout.success');
