@@ -302,7 +302,7 @@
                         <span>{{ __('store.categories') }}</span>
                         <svg class="w-4 h-4 transition-transform duration-200" :class="mobileCategoriesOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
                     </button>
-                    <div x-show="mobileCategoriesOpen" x-collapse x-cloak class="mt-1 ms-3 ps-3 border-s-2 border-velora-gold flex flex-col gap-1">
+                    <div x-show="mobileCategoriesOpen" x-transition.duration.200ms x-cloak class="mt-1 ms-3 ps-3 border-s-2 border-velora-gold flex flex-col gap-1">
                         @foreach ($navCategories as $cat)
                             <a wire:navigate href="/products?selected_catagres[0]={{ $cat->id }}" @click="mobileOpen = false" class="flex items-center gap-3 py-2 px-3 rounded-lg text-sm font-semibold hover:bg-velora-blush transition">
                                 @php
