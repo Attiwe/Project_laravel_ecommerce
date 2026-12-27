@@ -1,9 +1,12 @@
 <?php
 
+use App\Livewire\AboutPage;
 use App\Livewire\Auth\ForgotPasswordPage;
 use App\Livewire\Auth\LoginPage;
 use App\Livewire\Auth\RegisterPage;
 use App\Livewire\Auth\ResetPasswordPage;
+use App\Livewire\BlogPage;
+use App\Livewire\BlogPostPage;
 use App\Livewire\BrandDetailPage;
 use App\Livewire\BrandsPage;
 use App\Livewire\BuildBasketPage;
@@ -15,10 +18,12 @@ use App\Livewire\CheckoutPage;
 use App\Livewire\ComparePage;
 use App\Livewire\ConcernDetailPage;
 use App\Livewire\ConcernsPage;
+use App\Livewire\ContactPage;
 use App\Livewire\FaqPage;
 use App\Livewire\HomePage;
 use App\Livewire\MyOrdersDetailPage;
 use App\Livewire\MyOrdersPage;
+use App\Livewire\OffersPage;
 use App\Livewire\PolicyPage;
 use App\Livewire\ProductDetailPage;
 use App\Livewire\ProductsPage;
@@ -35,7 +40,14 @@ Route::get('/lang/{locale}', function (string $locale) {
     return back();
 })->name('lang.switch');
 
-Route::get('/', HomePage::class)->name('livewire.Home');
+// Storefront pages
+Route::get('/', HomePage::class)->name('home');
+Route::get('/about', AboutPage::class)->name('about');
+Route::get('/blog', BlogPage::class)->name('blog.index');
+Route::get('/blog/{slug}', BlogPostPage::class)->name('blog.show');
+Route::get('/contact', ContactPage::class)->name('contact');
+Route::get('/offers', OffersPage::class)->name('offers.index');
+
 Route::get('/categories', CategoriesPage::class)->name('categories.index');
 Route::get('/products', ProductsPage::class)->name('products.index');
 Route::get('/products/{slug}', ProductDetailPage::class)->name('products.show');
@@ -73,5 +85,4 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/cancel', CancelPage::class)->name('checkout.cancel');
-Route::get('/Success', SuccessPage::class)->name('checkout.success.legacy');
 Route::get('/success', SuccessPage::class)->name('checkout.success');
