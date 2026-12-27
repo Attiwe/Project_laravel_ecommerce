@@ -304,7 +304,7 @@ html[dir="rtl"] nav {
 
 /* Long English labels and product names must wrap instead of stretching layouts. */
 #main-content :is(h1, h2, h3, p, a, button, label, span) {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
 #main-content :is(input, select, textarea) {
@@ -340,7 +340,7 @@ html[dir="rtl"] nav {
         gap: 0.5rem;
     }
 
-    header nav .flex.items-center.gap-2.sm\\:gap-4 {
+    header nav .flex.items-center.gap-2.sm\:gap-4 {
         gap: 0.35rem;
     }
 
@@ -375,7 +375,7 @@ html[dir="rtl"] nav {
 
 /* Tablet: avoid cramped multi-column forms and checkout summaries. */
 @media (min-width: 640px) and (max-width: 1023px) {
-    #main-content .lg\\:sticky {
+    #main-content .lg\:sticky {
         position: static;
         top: auto;
     }
@@ -388,7 +388,7 @@ html[dir="rtl"] nav {
 /* Respect device safe areas and prevent wide tables/forms from breaking mobile. */
 @supports (padding: max(0px)) {
     body {
-        padding-inline: max(0px, env(safe-area-inset-left));
+        padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right));
     }
 }
 
