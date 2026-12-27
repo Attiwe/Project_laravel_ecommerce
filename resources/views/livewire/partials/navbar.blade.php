@@ -30,11 +30,12 @@
             searchOpen: false,
             megaOpen: false,
             brandsOpen: false,
+            concernsOpen: false,
             mobileOpen: false,
             tickerPaused: false
         }"
         @scroll.window="scrolled = window.scrollY > 24"
-        @keydown.escape.window="searchOpen = false; megaOpen = false; brandsOpen = false; mobileOpen = false">
+        @keydown.escape.window="searchOpen = false; megaOpen = false; brandsOpen = false; concernsOpen = false; mobileOpen = false">
 
     <div class="bg-velora-text text-white text-[11px] sm:text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 flex items-center justify-between gap-3">
@@ -202,7 +203,12 @@
                         </svg>
                     </button>
                 </div>
-                <a wire:navigate href="/concerns" class="hover:text-velora-primary transition">{{ __('store.concerns') }}</a>
+                <div class="relative" @mouseenter="concernsOpen = true" @mouseleave="concernsOpen = false">
+                    <button type="button" @click="concernsOpen = !concernsOpen" :aria-expanded="concernsOpen.toString()" class="inline-flex items-center gap-2 hover:text-velora-primary transition {{ request()->is('concerns*') ? 'text-velora-primary' : '' }}">
+                        {{ __('store.concerns') }}
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="concernsOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                </div>
                 <div class="relative" @mouseenter="brandsOpen = true" @mouseleave="brandsOpen = false">
                     <button type="button" @click="brandsOpen = !brandsOpen" :aria-expanded="brandsOpen.toString()" class="inline-flex items-center gap-2 hover:text-velora-primary transition {{ request()->is('brands*') ? 'text-velora-primary' : '' }}">
                         {{ __('store.brands') }}
@@ -291,6 +297,37 @@
             </div>
         </div>
 
+        <!-- Desktop Shop by Concern Mega Menu -->
+        <div x-show="concernsOpen" x-transition.duration.200ms x-cloak
+             @mouseenter="concernsOpen = true" @mouseleave="concernsOpen = false"
+             @click.outside="concernsOpen = false"
+             class="hidden xl:block absolute inset-x-0 top-full bg-white border-b-2 border-velora-gold shadow-soft z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex items-center justify-between gap-6 mb-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.18em] text-velora-primary">{{ __('store.shop_by_concern') }}</p>
+                        <p class="text-xs text-velora-text/60 mt-1">{{ $isRtl ? 'اختاري احتياج بشرتك أو شعرك أو جسمك' : 'Find products tailored to your skin, hair or body needs' }}</p>
+                    </div>
+                    <a wire:navigate href="/concerns" @click="concernsOpen = false" class="text-xs font-bold text-velora-primary hover:underline">{{ __('store.view_all') }}</a>
+                </div>
+                <div class="grid grid-cols-4 gap-3">
+                    @foreach ($navConcerns as $concern)
+                        <a wire:navigate href="/concerns/{{ $concern->slug }}" @click="concernsOpen = false" class="group flex items-center gap-3 rounded-2xl border border-velora-blush bg-white p-3 hover:bg-velora-blush hover:border-velora-gold transition">
+                            @if ($concern->image)
+                                <img src="{{ str_starts_with($concern->image, 'http') ? $concern->image : asset('storage/' . $concern->image) }}" alt="{{ $concern->localized_name }}" loading="lazy" class="w-12 h-12 rounded-xl object-cover border border-velora-gold/50 shrink-0" />
+                            @else
+                                <span class="w-12 h-12 rounded-xl bg-velora-blush border border-velora-gold/50 flex items-center justify-center text-velora-primary text-lg shrink-0">✦</span>
+                            @endif
+                            <span class="min-w-0">
+                                <span class="block font-display text-sm font-bold text-velora-text group-hover:text-velora-primary truncate">{{ $concern->localized_name }}</span>
+                                <span class="block text-[10px] text-velora-text/60 mt-0.5">{{ $concern->group }}</span>
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
         <!-- Desktop Brands Mega Menu -->
         <div x-show="brandsOpen" x-transition.duration.200ms x-cloak
              @mouseenter="brandsOpen = true" @mouseleave="brandsOpen = false"
@@ -343,7 +380,21 @@
                         <a wire:navigate href="/categories" @click="mobileOpen = false" class="py-2 px-3 text-xs font-bold text-velora-primary">{{ __('store.view_all') }}</a>
                     </div>
                 </div>
-                <a wire:navigate href="/concerns" @click="mobileOpen = false" class="py-2.5 px-3 rounded-xl {{ request()->is('concerns*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">{{ __('store.concerns') }}</a>
+                <div x-data="{ mobileConcernsOpen: {{ request()->is('concerns*') ? 'true' : 'false' }} }" class="rounded-xl">
+                    <button type="button" @click="mobileConcernsOpen = !mobileConcernsOpen" :aria-expanded="mobileConcernsOpen.toString()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl {{ request()->is('concerns*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">
+                        <span>{{ __('store.concerns') }}</span>
+                        <svg class="w-4 h-4 transition-transform duration-200" :class="mobileConcernsOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                    </button>
+                    <div x-show="mobileConcernsOpen" x-transition.duration.200ms x-cloak class="mt-1 ms-3 ps-3 border-s-2 border-velora-gold flex flex-col gap-1">
+                        @foreach ($navConcerns as $concern)
+                            <a wire:navigate href="/concerns/{{ $concern->slug }}" @click="mobileOpen = false" class="flex items-center gap-3 py-2 px-3 rounded-lg text-sm font-semibold hover:bg-velora-blush transition">
+                                <span class="w-8 h-8 rounded-lg bg-velora-blush border border-velora-gold/50 flex items-center justify-center text-velora-primary">✦</span>
+                                <span>{{ $concern->localized_name }}</span>
+                            </a>
+                        @endforeach
+                        <a wire:navigate href="/concerns" @click="mobileOpen = false" class="py-2 px-3 text-xs font-bold text-velora-primary">{{ __('store.view_all') }}</a>
+                    </div>
+                </div>
                 <div x-data="{ mobileBrandsOpen: {{ request()->is('brands*') ? 'true' : 'false' }} }" class="rounded-xl">
                     <button type="button" @click="mobileBrandsOpen = !mobileBrandsOpen" :aria-expanded="mobileBrandsOpen.toString()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl {{ request()->is('brands*') ? 'bg-velora-blush text-velora-primary' : 'hover:bg-velora-blush' }}">
                         <span>{{ __('store.brands') }}</span>
