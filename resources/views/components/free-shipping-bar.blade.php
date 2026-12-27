@@ -8,19 +8,19 @@
     $unlocked = $remaining <= 0;
 @endphp
 
-<div class="rounded-2xl p-4 border {{ $unlocked ? 'bg-[#FDE7EF] border-[#E5316E]/30' : 'bg-[#FDF9FB] border-[#F3E4EA]' }}">
+<div class="rounded-2xl p-4 border {{ $unlocked ? 'bg-sage-tint border-sage/40' : 'bg-ivory border-beige' }}">
     <div class="flex items-center justify-between gap-3 text-xs mb-2">
         @if ($unlocked)
-            <span class="font-bold text-[#E5316E]">✦ {{ __('store.free_shipping_unlocked') }}</span>
+            <span class="font-semibold text-sage-dark">✦ {{ __('store.free_shipping_unlocked') }}</span>
         @else
-            <span class="font-semibold text-[#14142B]">
+            <span class="font-medium text-cocoa">
                 {{ __('store.free_shipping_remaining', ['amount' => number_format($remaining, 0)]) }}
             </span>
         @endif
-        <span class="font-bold text-[#E5316E] shrink-0 tabular-nums">{{ $percent }}%</span>
+        <span class="font-bold {{ $unlocked ? 'text-sage-dark' : 'text-rosewood' }} shrink-0">{{ $percent }}%</span>
     </div>
-    <div class="w-full h-2 rounded-full bg-white border border-[#F3E4EA] overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[#E5316E] to-[#C4205A]"
+    <div class="w-full h-2 rounded-full bg-cream-card border border-beige overflow-hidden">
+        <div class="h-full rounded-full transition-all duration-500 {{ $unlocked ? 'bg-gradient-to-r from-sage to-gold' : 'bg-gradient-to-r from-rose to-rosewood' }}"
              style="width: {{ $percent }}%"></div>
     </div>
 </div>

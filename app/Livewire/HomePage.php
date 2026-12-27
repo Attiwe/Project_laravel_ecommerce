@@ -23,7 +23,7 @@ class HomePage extends Component
     public function addToCart(int $product_id): void
     {
         $product = Product::active()->find($product_id);
-        if (! $product || $product->isOutOfStock()) {
+        if (!$product || $product->isOutOfStock()) {
             $this->alert('error', __('store.out_of_stock'), [
                 'position' => 'bottom-end',
                 'timer' => 3000,
@@ -54,10 +54,10 @@ class HomePage extends Component
             }
         }
 
-        if (! empty($quantities)) {
+        if (!empty($quantities)) {
             $totalCount = CartManagement::addMultipleItemsToCart($quantities);
             $this->dispatch('update-cart-count', total_count: $totalCount)->to(Navbar::class);
-            $this->alert('success', $bundle->localized_name.' — '.__('store.add_bundle_to_cart'), [
+            $this->alert('success', $bundle->localized_name . ' — ' . __('store.add_bundle_to_cart'), [
                 'position' => 'bottom-end',
                 'timer' => 3000,
                 'toast' => true,
@@ -67,7 +67,7 @@ class HomePage extends Component
 
     public function toggleWishlist(int $product_id): void
     {
-        if (! Auth::check()) {
+        if (!Auth::check()) {
             $this->redirect('/login');
 
             return;
@@ -117,7 +117,7 @@ class HomePage extends Component
 
     public function render()
     {
-        $baseProductQuery = fn () => Product::active()
+        $baseProductQuery = fn() => Product::active()
             ->with(['brand:id,name,slug', 'category:id,name,slug'])
             ->withAvg('approvedReviews', 'rating')
             ->withCount('approvedReviews');
@@ -132,7 +132,7 @@ class HomePage extends Component
             : (trans('store.hero_slides')[0] ?? []);
 
         $categories = Category::where('is_active', true)
-            ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+            ->withCount(['products' => fn($q) => $q->where('is_active', true)])
             ->orderBy('id')
             ->take(5)
             ->get();

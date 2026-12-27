@@ -36,7 +36,7 @@ export default {
           border: withOpacity('--velora-gold-rgb'),
           'border-strong': withOpacity('--velora-gold-rgb'),
         },
-        // Semantic aliases mapped to the Velora GlowCare-inspired palette
+        // Semantic aliases mapped to high-contrast Velora palette
         cream: {
           DEFAULT: withOpacity('--velora-bg-rgb'),
           soft: withOpacity('--velora-blush-rgb'),
@@ -74,13 +74,13 @@ export default {
           light: withOpacity('--velora-text-rgb'),
         },
         gold: {
-          DEFAULT: withOpacity('--velora-primary-rgb'),
+          DEFAULT: withOpacity('--velora-gold-rgb'),
           dark: withOpacity('--velora-text-rgb'),
-          light: withOpacity('--velora-blush-rgb'),
+          light: withOpacity('--velora-peach-rgb'),
           tint: withOpacity('--velora-blush-rgb'),
         },
         sage: {
-          DEFAULT: withOpacity('--velora-primary-rgb'),
+          DEFAULT: withOpacity('--velora-gold-rgb'),
           dark: withOpacity('--velora-text-rgb'),
           tint: withOpacity('--velora-blush-rgb'),
         },
@@ -111,20 +111,20 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Inter"', '"Cairo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Inter"', '"Cairo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', '"Cairo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['"Cairo"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         arabic: ['"Cairo"', 'sans-serif'],
       },
       borderRadius: {
         card: '18px',
-        'card-lg': '24px',
+        'card-lg': '20px',
       },
       boxShadow: {
-        soft: '0 16px 40px -12px rgba(20, 20, 43, 0.10)',
-        card: '0 6px 20px -6px rgba(20, 20, 43, 0.06)',
-        hover: '0 18px 36px -10px rgba(229, 49, 110, 0.20)',
-        glow: '0 10px 28px -6px rgba(229, 49, 110, 0.25)',
+        soft: '0 16px 40px -10px rgba(74, 32, 21, 0.16)',
+        card: '0 8px 24px -6px rgba(74, 32, 21, 0.10)',
+        hover: '0 20px 42px -10px rgba(176, 48, 92, 0.25)',
+        glow: '0 10px 28px -6px rgba(192, 122, 69, 0.30)',
       },
       keyframes: {
         fadeUp: {

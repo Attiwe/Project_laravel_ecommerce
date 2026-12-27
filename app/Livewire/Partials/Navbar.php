@@ -42,7 +42,7 @@ class Navbar extends Component
             return $this->redirect('/products', navigate: true);
         }
 
-        return $this->redirect('/products?search='.urlencode($term), navigate: true);
+        return $this->redirect('/products?search=' . urlencode($term), navigate: true);
     }
 
     public function clearSearch(): void

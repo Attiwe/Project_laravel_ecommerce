@@ -141,7 +141,7 @@ class StorefrontRedesignTest extends TestCase
             ->assertSet('isOpen', false);
 
         $cartCookie = collect(cookie()->getQueuedCookies())
-            ->first(fn ($c) => $c->getName() === CartManagement::COOKIE_NAME);
+            ->first(fn($c) => $c->getName() === CartManagement::COOKIE_NAME);
         $this->assertNotNull($cartCookie);
 
         $items = json_decode($cartCookie->getValue(), true);
@@ -203,15 +203,17 @@ class StorefrontRedesignTest extends TestCase
             'is_active' => true,
         ]);
 
-        $cartItems = [[
-            'product_id' => $product->id,
-            'name' => $product->name,
-            'slug' => $product->slug,
-            'image' => null,
-            'quantity' => 2,
-            'unit_amount' => 400,
-            'total_amount' => 800,
-        ]];
+        $cartItems = [
+            [
+                'product_id' => $product->id,
+                'name' => $product->name,
+                'slug' => $product->slug,
+                'image' => null,
+                'quantity' => 2,
+                'unit_amount' => 400,
+                'total_amount' => 800,
+            ]
+        ];
 
         $this->actingAs($user);
 

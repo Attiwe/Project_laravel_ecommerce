@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 :root {
-    /* Velora brand tokens — GlowCare-inspired palette */
-    --velora-bg: #FFFFFF;
-    --velora-blush: #FDE7EF;
-    --velora-peach: #FDE7EF;
-    --velora-primary: #E5316E;
-    --velora-primary-hover: #C4205A;
-    --velora-gold: #F8C9D9;
-    --velora-text: #14142B;
+    /* Velora brand tokens */
+    --velora-bg: #FFFFFF;  /* Main background */
+    --velora-blush: #F8E8E9;  /* Section background A: light tint of the pink */
+    --velora-peach: #E6B1B6;  /* Section background B: pink */
+    --velora-primary: #F281AC;  /* Main brand color */
+    --velora-primary-hover: #E83771;  /* Hover for primary */
+    --velora-gold: #E6B1B6;  /* Accents and card borders */
+    --velora-text: #54132A;  /* Headings, body text, footer */
 
-    --velora-button: #E5316E;
-    --velora-footer: #14142B;
+    --velora-button: #E83771;  /* Buttons */
+    --velora-footer: #CA3461;  /* Footer and Velora name */
 
     /* RGB Channels for Tailwind */
     --velora-bg-rgb: 255 255 255;
-    --velora-blush-rgb: 253 231 239;
-    --velora-peach-rgb: 253 231 239;
-    --velora-primary-rgb: 229 49 110;
-    --velora-primary-hover-rgb: 196 32 90;
-    --velora-gold-rgb: 248 201 217;
-    --velora-text-rgb: 20 20 43;
+    --velora-blush-rgb: 248 232 233;
+    --velora-peach-rgb: 230 177 182;
+    --velora-primary-rgb: 242 129 172;
+    --velora-primary-hover-rgb: 232 55 113;
+    --velora-gold-rgb: 230 177 182;
+    --velora-text-rgb: 84 19 42;
 }
 
 @layer base {
@@ -36,15 +36,15 @@
     body {
         background-color: var(--velora-bg);
         color: var(--velora-text);
-        font-family: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+        font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
         font-size: 16px;
         line-height: 1.6;
         @apply antialiased overflow-x-hidden;
     }
 
-    h1, h2, h3, h4, .font-display, .font-serif {
-        font-family: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
-        letter-spacing: -0.02em;
+    h1, h2, h3, .font-display, .font-serif {
+        font-family: "Playfair Display", Georgia, serif;
+        letter-spacing: -0.015em;
     }
 
     html[dir="rtl"] body,
@@ -79,36 +79,83 @@
     .btn-rose,
     .btn-rosewood,
     .btn-olive {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E5316E] text-white text-sm sm:text-base font-bold shadow-sm transition-all duration-200 hover:bg-[#C4205A] hover:shadow-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E83771] text-white text-base font-bold tracking-wide shadow-sm transition-all duration-200 hover:bg-[#CA3461] hover:shadow-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
     }
 
     .btn-outline {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#F3D5E0] text-[#14142B] bg-white text-sm sm:text-base font-bold transition-all duration-200 hover:border-[#E5316E] hover:text-[#E5316E] hover:bg-[#FDE7EF]/40 active:scale-[0.98];
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-[#E83771] text-[#CA3461] bg-velora-bg text-base font-bold tracking-wide transition-all duration-200 hover:bg-[#E83771] hover:text-white active:scale-[0.98];
     }
 
     .btn-hero-contrast {
-        @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#E5316E] border border-[#FDE7EF] text-sm sm:text-base font-bold shadow-soft transition-all duration-200 hover:bg-[#FDE7EF] hover:text-[#C4205A] active:scale-[0.98];
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#CA3461] border-2 border-velora-gold text-base font-bold tracking-wide shadow-soft transition-all duration-200 hover:bg-velora-text hover:text-white hover:border-white active:scale-[0.98];
     }
 
     .input-velora,
     .input-botanical {
-        @apply w-full rounded-2xl border border-[#F0D6E0] bg-white px-4 py-2.5 text-sm sm:text-base text-[#14142B] placeholder:text-[#14142B]/50 transition duration-200 focus:border-[#E5316E] focus:ring-2 focus:ring-[#E5316E]/20 focus:outline-none;
+        @apply w-full rounded-2xl border-2 border-velora-primary/60 bg-white px-4 py-2.5 text-base text-velora-text placeholder:text-velora-text/75 transition duration-200 focus:border-velora-primary focus:ring-2 focus:ring-velora-primary/20 focus:outline-none;
     }
 
     .surface-card {
-        @apply bg-white border border-[#F3E4EA] rounded-2xl shadow-card;
+        @apply bg-white border border-velora-gold rounded-[18px] shadow-card;
     }
 
     .velora-pill {
-        @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FDE7EF] text-[#E5316E] text-xs font-bold tracking-wide;
+        @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-velora-gold text-[#CA3461] text-xs font-bold uppercase tracking-[0.14em];
     }
 }
 
-[x-cloak] {
-    display: none !important;
+/* Velora Announcement Marquee */
+@keyframes velora-marquee-ltr {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes velora-marquee-rtl {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(50%, 0, 0);
+    }
+}
+
+.velora-marquee {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.velora-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: velora-marquee-ltr 32s linear infinite;
+    will-change: transform;
+}
+
+html[dir="rtl"] .velora-marquee-track {
+    animation-name: velora-marquee-rtl;
+}
+
+.velora-marquee:hover .velora-marquee-track,
+.velora-marquee:focus-within .velora-marquee-track,
+.velora-marquee.is-paused .velora-marquee-track {
+    animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .velora-marquee-track {
+        animation: none !important;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .velora-marquee-duplicate {
+        display: none !important;
+    }
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -133,7 +180,33 @@
     background: var(--velora-primary-hover);
 }
 
+/* Buttons that use the primary utility directly */
+button.bg-velora-primary,
+a.bg-velora-primary {
+    background-color: var(--velora-button) !important;
+    color: #FFFFFF !important;
+}
+
+/* Ticker: dark text stays readable on the light pink */
+.velora-marquee,
+.velora-marquee * {
+    color: var(--velora-text) !important;
+}
+
 /* Footer */
 footer {
     background-color: var(--velora-footer) !important;
+}
+
+footer :is(h2, h3, h4, p, li, a, span) {
+    color: #FFFFFF !important;
+}
+
+/* Velora name (add class "velora-name" to it in the header) */
+.velora-name {
+    color: var(--velora-footer) !important;
+}
+
+footer .velora-name {
+    color: #FFFFFF !important;
 }
