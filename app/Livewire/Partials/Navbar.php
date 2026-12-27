@@ -4,7 +4,10 @@ namespace App\Livewire\Partials;
 
 use App\Helpers\CartManagement;
 use App\Helpers\CompareManagement;
+use App\Models\Announcement;
+use App\Models\Category;
 use App\Models\Product;
+use App\Models\StoreSetting;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -63,6 +66,9 @@ class Navbar extends Component
 
         return view('livewire.partials.navbar', [
             'searchResults' => $searchResults,
+            'navCategories' => Category::where('is_active', true)->orderBy('name')->take(6)->get(),
+            'announcements' => Announcement::getActiveCached(),
+            'freeShippingThreshold' => StoreSetting::freeShippingThreshold(),
         ]);
     }
 }
